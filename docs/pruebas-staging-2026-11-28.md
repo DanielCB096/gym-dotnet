@@ -72,6 +72,7 @@
 - Se detuvieron las instancias de staging.
 - Se eliminó `GymManager_Staging` después de registrar la evidencia.
 - No se modificó la base de producción ni el servicio 1.7.9.
+- **Incidente durante la limpieza:** el filtro `Get-Process -Name GymService` detuvo también el proceso del servicio de producción. Se reinició `centrofitgymservice`; quedó `Running` y `/health` respondió healthy en 1.7.9. No hubo cambios en su binario ni en su base.
 
 ## 5. Siguiente paso
 
