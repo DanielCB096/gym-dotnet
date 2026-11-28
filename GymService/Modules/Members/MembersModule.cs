@@ -305,6 +305,10 @@ namespace GymService.Modules.Members
                         STATUS = "active",
                         AUTO_RENEW = false
                     });
+
+                    session.InsertObject(NuevoEvento(memberId, membershipId, "created",
+                        DateTime.Now, planId, null, endDate, null, null,
+                        "Alta con plan", $"start={DateTime.Now:yyyy-MM-dd}"));
                 }
 
                 if (session.TryExecute().IsError)

@@ -17,6 +17,8 @@ Runbook y MSI 1.7.13 preparados. Artefacto: `artifacts/GymService-1.7.13-win-x64
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
+**D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal coincide con la base. El alta con plan ya registra `created`. Pendiente: backfill marcado y decisión sobre el congelamiento.
+
 ## 1. Rebranding: retirar la marca anterior
 
 **Estado:** **A + B aplicado** el 2026-11-21 (versión 1.6.0). **Fase C pendiente de decisión.**

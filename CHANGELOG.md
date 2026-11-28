@@ -12,7 +12,8 @@
 ## Staging 2026-11-28
 
 - **1.7.13 en staging:** paquete extraído y ejecutado en consola contra `GymManager_Staging` (copia de producción). `/health` 200, versión 1.7.13, 42 tablas, permiso `audit.view`; `/api/audit` y `/api/members` responden 401 sin token. Producción sigue en 1.7.9.
-- **Historial de membresía (D):** rama `feat/membership-history-reapply` (`c862a5c`, grafo `c11739f`) que revierte el revert de D. Build 0 errores, 138/138 pruebas; staging healthy con 43 tablas y `GYM_MEMBERSHIP_EVENTS` (columnas e índices del diseño). Falta la prueba viva con credenciales, backfill y merge.
+- **Historial de membresía (D):** rama `feat/membership-history-reapply` (`c862a5c`, grafo `c11739f`) que revierte el revert de D. Build 0 errores, 138/138 pruebas; staging healthy con 43 tablas y `GYM_MEMBERSHIP_EVENTS` (columnas e índices del diseño).
+- **D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal mostró fecha, plan, importe, motivo y usuario. El alta con plan ahora escribe el evento `created` en la misma transacción. Hallazgo: congelar/reanudar no recorre el vencimiento (decisión pendiente, no bloquea). Falta backfill marcado.
 - Evidencia: `docs/pruebas-staging-2026-11-28.md`. La base de staging se eliminó después de la prueba.
 
 ---
@@ -23,7 +24,7 @@
 - **Datos:** nueva tabla `GYM_MEMBERSHIP_EVENTS` (42 tablas GYM) con tipo, fecha, plan, vencimiento anterior/nuevo, importe, moneda, pago, motivo, usuario y origen `live`/`backfill`.
 - **Registro:** alta, renovación, congelamiento, reanudación, cancelación y pago escriben su evento en la misma transacción que la operación.
 - **API/UI:** `GET /api/members/{id}/memberships` agrega `events`; el modal muestra una línea de tiempo con etiquetas en español y distintivo **Reconstruido**.
-- **Pruebas:** mapping y 138 unitarias; build/lint correctos. **Pendiente:** prueba en vivo con SQL Server, backfill marcado y merge tras desplegar 1.7.13.
+- **Pruebas:** mapping y 138 unitarias; build/lint correctos. **Prueba viva completada el 2026-11-28** (ver sección Staging); pendiente el backfill marcado.
 
 ### Empaquetado 1.7.13 y dependencias del frontend (2026-11-27)
 - **MSI:** `artifacts/GymService-1.7.13-win-x64.msi` generado y validado con WiX ICE (48.35 MB, self-contained).

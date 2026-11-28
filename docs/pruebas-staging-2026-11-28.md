@@ -38,17 +38,34 @@
     - Índices: `GYM_MEMBERSHIP_EVENTS_PK`, `IX_..._MEMBER`, `IX_..._MEMBERSHIP`, `IX_..._AT`, `IX_..._TYPE`.
   - No se creó trigger de inmutabilidad; la protección es por código. El diseño dice “triggers”; queda como diferencia a decidir.
 
-**Resultado:** D compila, pasa pruebas y su esquema se crea correctamente en staging. **No se probó el flujo vivo** de alta, renovación, congelamiento, reanudación, cancelación y pago porque requiere credenciales de la instalación.
+**Resultado:** D compila, pasa pruebas y su esquema se crea correctamente en staging.
+
+### 2.1 Prueba viva en staging (UI y API)
+
+- Usuario temporal `qa.historial` (OWNER, MFA desactivado) creado solo en `GymManager_Staging` para la prueba. La contraseña temporal no se guarda en el repositorio.
+- **Socio 1501 (QA Historial):** dos renovaciones consecutivas sobre la misma membresía:
+  - 28/12/2026 → 27/01/2027, $500.00, motivo `Pago cash`.
+  - 27/01/2027 → 26/02/2027, $500.00, motivo `Pago cash`.
+- **Socio 2001 (QA Alta):** flujo completo sobre una membresía:
+  - Alta con plan → evento `created` (— → 28/12/2026).
+  - Renovación → `renewed` (28/12/2026 → 27/01/2027, $500.00, `Pago cash`).
+  - Congelar 28/11/2026–05/12/2026 → `frozen`; reanudar → `resumed`.
+  - Cancelar con motivo `Prueba D: cancelacion QA` → `cancelled` (27/01/2027 → —, $500.00).
+  - Reasignar con el crédito de $500 → nueva membresía 502 con evento `created` (— → 28/12/2026, importe 0.00).
+- **UI:** `Miembros → Membresía → Historial` mostró los eventos en orden descendente con fecha y hora, plan, vencimiento anterior/nuevo, importe, motivo y usuario (`Por QA Historial`). Etiquetas verificadas: **Alta**, **Renovación**, **Congelada**, **Reanudada**, **Cancelada**.
+- **Corrección aplicada:** el alta con plan no escribía evento `created`; ahora se inserta en la misma transacción que la membresía (`MembersModule.cs`). Las membresías creadas antes del arreglo no tienen ese evento.
+- **Hallazgo (no bloquea D):** congelar y reanudar no recorren `END_DATE`; los días congelados no se compensan. Queda como decisión de negocio pendiente.
+- **Pruebas:** 138/138; build 0 errores.
+
+**Resultado:** el flujo vivo de D pasa en staging y la línea de tiempo coincide con la base.
 
 ## 3. Pendiente para cerrar D
 
-1. Probar en vivo con una copia de producción y credenciales autorizadas:
-   - alta, dos renovaciones, congelar, reanudar y cancelar;
-   - abrir **Miembros → Membresía → Historial** y verificar línea de tiempo, importes, usuario y motivo.
+1. Backfill marcado `source=backfill` y reporte de calidad.
 2. Probar que un fallo al escribir el evento revierte la operación.
 3. Revisar compatibilidad cuando no hay eventos.
-4. Backfill marcado `source=backfill` y reporte de calidad.
-5. Decidir si se agrega trigger de inmutabilidad o se documenta la protección por código.
+4. Decidir si se agrega trigger de inmutabilidad o se documenta la protección por código.
+5. Decidir si el congelamiento debe recorrer el vencimiento.
 
 ## 4. Limpieza
 
@@ -59,5 +76,5 @@
 ## 5. Siguiente paso
 
 1. Desplegar **1.7.13** en producción en una ventana con UAC, siguiendo `release-1.7.13.md`.
-2. Probar D en vivo y, si pasa, fusionar `feat/membership-history-reapply`.
+2. D ya pasó la prueba viva: fusionar `feat/membership-history-reapply` a `main` (hecho) y preparar el backfill marcado.
 3. Después, evaluar C1 en modo sombra (`feat/collections-shadow`).
