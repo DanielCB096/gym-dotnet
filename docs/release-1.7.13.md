@@ -1,7 +1,7 @@
 # Runbook — despliegue 1.7.9 → 1.7.13
 
-**Estado:** preparado, pendiente de ventana y UAC.  
-**Fecha:** 2026-11-27.  
+**Estado:** **desplegado en producción el 2026-11-28 09:09** (1.7.9 → 1.7.13, healthy). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).  
+**Fecha:** 2026-11-27 (preparación) / 2026-11-28 (ejecución).  
 **Alcance:** producción de Centro Fit Gym Manager (Windows + SQL Server Express + servicio `centrofitgymservice`).  
 **Objetivo:** desplegar 1.7.10–1.7.13 sin pérdida de datos, con respaldo verificado y rollback probado.
 

@@ -7,7 +7,7 @@
 
 ## 1. Estado del repositorio
 
-- `main` = `d70d84e` (incluye runbook de despliegue, MSI y arreglo de `npm ci`).
+- `main` = `e478a3b` (incluye el historial de membresía D y la evidencia de staging; producción corre 1.7.13 sin D).
 - Rama **`feat/membership-history`** = `1575767`:
   - tabla `GYM_MEMBERSHIP_EVENTS` (42 tablas GYM);
   - eventos en alta, renovación, congelamiento, reanudación, cancelación y pago;
@@ -19,6 +19,8 @@
 > **Actualización 2026-11-28:** en el equipo con SQL Server se validó **1.7.13** en staging (healthy, `audit.view`) y se reaplicó D en **`feat/membership-history-reapply`** (`c862a5c`, grafo `c11739f`), con 43 tablas y `GYM_MEMBERSHIP_EVENTS` creada. Build 0 errores y 138/138 pruebas.
 >
 > **D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo, pago y reasignación con crédito. La línea de tiempo del modal mostró fecha, plan, importe, motivo y usuario. El alta con plan ahora registra el evento `created`. La rama se fusiona a `main` tras la prueba; quedan el backfill marcado y la decisión sobre el congelamiento. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
+>
+> **Producción (2026-11-28 09:09):** 1.7.9 → **1.7.13** desplegado con MSI, respaldo verificado y rollback en `D:\GymRollback\20261128_pre_1.7.13`. `/health` 200, versión 1.7.13, 41 tablas y `audit.view`. Falta el humo con credenciales reales (login owner/MFA, acceso y pago). D no va en este MSI; queda para 1.7.14 con el backfill. Ver [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
 
 ## 2. Entorno
 

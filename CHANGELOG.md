@@ -9,6 +9,11 @@
 
 ---
 
+## Producción 2026-11-28
+
+- **Despliegue 1.7.9 → 1.7.13:** MSI instalado con `msiexec` (exit 0), respaldo completo verificado y carpeta de rollback. Servicio `Running`, `/health` 200, versión 1.7.13, 14/14 módulos, `audit.view`, 41 tablas y endpoints sin token en 401. `appsettings`, cuenta de servicio y acciones de error se conservaron. Evidencia: `docs/despliegue-1.7.13-2026-11-28.md`.
+- **Alcance:** el MSI no incluye D (historial de membresía); esa rama queda para 1.7.14 junto con el backfill.
+
 ## Staging 2026-11-28
 
 - **1.7.13 en staging:** paquete extraído y ejecutado en consola contra `GymManager_Staging` (copia de producción). `/health` 200, versión 1.7.13, 42 tablas, permiso `audit.view`; `/api/audit` y `/api/members` responden 401 sin token. Producción sigue en 1.7.9.

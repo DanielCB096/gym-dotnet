@@ -13,7 +13,9 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 ## 0. Despliegue 1.7.13
 
-Runbook y MSI 1.7.13 preparados. Artefacto: `artifacts/GymService-1.7.13-win-x64.msi` (48.35 MB). Pendiente: ventana, UAC y ensayo en copia de producción.
+Runbook y MSI 1.7.13 preparados. Artefacto: `artifacts/GymService-1.7.13-win-x64.msi` (48.35 MB). **Desplegado en producción el 2026-11-28 09:09** (1.7.9 → 1.7.13, healthy, respaldo verificado). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
+
+Pendiente del despliegue: humo con credenciales reales (login del owner con MFA, acceso de socio y pago de prueba). No se crearon socios ni pagos de prueba en producción porque la base no tiene socios. D (historial) no va en este MSI; se entrega en 1.7.14 con el backfill.
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
