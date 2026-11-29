@@ -25,6 +25,15 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 **D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal coincide con la base. El alta con plan ya registra `created`. Backfill: no aplica (0 membresías históricas). **Congelamiento resuelto en 1.7.15:** al reanudar se extiende el vencimiento por los días reales (7–30); **desplegado y probado en producción el 2026-11-29**.
 
+## Hallazgos de la simulación de día real (2026-11-29)
+
+Evidencia: [`pruebas-produccion-dia-simulado-2026-11-29.md`](pruebas-produccion-dia-simulado-2026-11-29.md).
+
+- [ ] **Acceso manual:** hoy concede `granted` a vencidos, cancelados y sin plan sin validar. Decidir si es override intencional; si sí, mostrar el estado y pedir confirmación; si no, validar membresía antes de registrar.
+- [ ] **Congelar/reanudar en la UI:** el backend y el historial funcionan, pero el modal de membresía no tiene botones. Agregar flujo con fechas 7–30, validación y confirmación.
+- [ ] **Permisos de reportes:** `/api/reports/*` solo valida autenticación. Un STAFF sin `finance.view` ni caja puede exportar caja y ventas. Exigir `reports.view` y un permiso adicional para caja/finanzas; probar la matriz rol×reporte.
+- [ ] **Confirmación de diferencia en caja:** al cerrar con faltante, pedir confirmación antes de cerrar o mostrar un aviso más visible.
+
 ## 1. Rebranding: retirar la marca anterior
 
 **Estado:** **A + B aplicado** el 2026-11-21 (versión 1.6.0). **Fase C pendiente de decisión.**
