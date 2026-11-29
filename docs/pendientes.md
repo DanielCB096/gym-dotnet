@@ -11,13 +11,15 @@ Borrador de paquete, precios de referencia, discurso y cláusulas: [`comercial-d
 
 Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](handoff-casa.md).
 
-## 0. Despliegue 1.7.13, 1.7.14 y 1.7.15
+## 0. Despliegue 1.7.13, 1.7.14, 1.7.15 y 1.7.16
 
 **1.7.13:** desplegado el 2026-11-28 09:09 (1.7.9 → 1.7.13). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
 
 **1.7.14:** desplegado el 2026-11-29 10:00 (1.7.13 → 1.7.14): D (historial) y corrección TOTP Base32; healthy, 42 tablas y `audit.view`. El primer MSI se generó sin `wwwroot/index.html` (panel 404); se restauró el frontend desde `GymServiceFront/dist` y se reconstruyó el MSI. Evidencia: [`despliegue-1.7.14-2026-11-29.md`](despliegue-1.7.14-2026-11-29.md).
 
 **1.7.15:** desplegado el 2026-11-29 12:37 (1.7.14 → 1.7.15): congelamiento que extiende el vencimiento por los días reales (7–30). Prueba real: 7 días → `2026-12-29 → 2027-01-05`; datos temporales eliminados. Evidencia: [`despliegue-1.7.15-2026-11-29.md`](despliegue-1.7.15-2026-11-29.md).
+
+**1.7.16:** desplegado el 2026-11-29 14:46 (1.7.15 → 1.7.16): acceso manual validado, Congelar/Reanudar en UI y permisos granulares de reportes. Verificado en producción: sin `force` → 400, con `force` → 200; STAFF 403 en caja/ventas/inventario. Datos temporales eliminados. Evidencia: [`despliegue-1.7.16-2026-11-29.md`](despliegue-1.7.16-2026-11-29.md).
 
 **MFA** reconfigurado con QR Base32 y verificado con login por app (10:23; 10 códigos). **Humo de producción (2026-11-29):** aprobado con un socio temporal; alta con plan, pago/renovación, acceso manual y línea de tiempo de D; los datos de prueba se eliminaron. Evidencia: [`pruebas-produccion-2026-11-29.md`](pruebas-produccion-2026-11-29.md). **Backfill de D:** no hay membresías históricas (0), no aplica hasta que existan datos. **C1:** pospuesta hasta tener socios reales.
 
@@ -29,9 +31,9 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 Evidencia: [`pruebas-produccion-dia-simulado-2026-11-29.md`](pruebas-produccion-dia-simulado-2026-11-29.md). Correcciones en 1.7.16: [`pruebas-staging-2026-11-29-hallazgos.md`](pruebas-staging-2026-11-29-hallazgos.md).
 
-- [x] **Acceso manual:** valida membresía activa y vigente; sin ella exige `force`, muestra estado y confirmación, y queda auditado. Implementado en 1.7.16.
-- [x] **Congelar/reanudar en la UI:** botones en el modal, fechas 7–30, validación y confirmación. Implementado en 1.7.16.
-- [x] **Permisos de reportes:** caja/ventas/inventario exigen su permiso; listado y borrado de reportes programados filtran por tipo. Implementado en 1.7.16.
+- [x] **Acceso manual:** valida membresía activa y vigente; sin ella exige `force`, muestra estado y confirmación, y queda auditado. Desplegado en 1.7.16.
+- [x] **Congelar/reanudar en la UI:** botones en el modal, fechas 7–30, validación y confirmación. Desplegado en 1.7.16.
+- [x] **Permisos de reportes:** caja/ventas/inventario exigen su permiso; listado y borrado de reportes programados filtran por tipo. Desplegado en 1.7.16.
 - [ ] **Confirmación de diferencia en caja:** al cerrar con faltante, pedir confirmación antes de cerrar o mostrar un aviso más visible.
 
 ## 1. Rebranding: retirar la marca anterior

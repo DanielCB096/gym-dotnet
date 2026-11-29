@@ -11,6 +11,7 @@
 
 ## 1.7.16 (2026-11-29)
 
+- **Desplegado en producción (2026-11-29 14:46):** 1.7.15 → 1.7.16 con respaldo verificado y rollback; `/health` 200, 42 tablas y panel completo. Verificado: acceso manual sin `force` → 400 y con `force` → 200; STAFF 403 en caja/ventas/inventario y 200 en miembros/asistencias. Datos temporales eliminados. Evidencia: `docs/despliegue-1.7.16-2026-11-29.md`.
 - **Acceso manual con validación:** si el socio no tiene membresía activa y vigente, la API responde `requiresOverride` y no registra la entrada. El override exige `access.override`, confirmación explícita y queda auditado. La UI muestra el estado del socio y oculta la acción a quien no tiene el permiso.
 - **Congelar/Reanudar en la UI:** el modal de membresía agrega el flujo con fechas, validación 7–30 y confirmación; usa los endpoints existentes y refresca el historial.
 - **Permisos granulares en reportes:** caja exige `finance.view`; ventas `sales.view`; miembros/membresías `members.view`; asistencias `access.view`; inventario/kardex `inventory.view`; los reportes programados validan el tipo. La UI oculta exportaciones no permitidas.
