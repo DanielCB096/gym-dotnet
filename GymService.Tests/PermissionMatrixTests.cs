@@ -21,7 +21,7 @@ public class PermissionMatrixTests
     [InlineData("/api/billing/invoices/5/status", "PUT", "billing.create")]
     [InlineData("/api/finance/accounts", "GET", "finance.view")]
     [InlineData("/api/finance/transactions", "POST", "finance.reconcile")]
-    [InlineData("/api/reports/sales/excel", "GET", "reports.view")]
+    [InlineData("/api/reports/sales/excel", "GET", "sales.view")]
     [InlineData("/api/kiosk/devices", "GET", "admin.settings")]
     [InlineData("/api/kiosk/devices/9/rotate", "POST", "admin.settings")]
     [InlineData("/api/import/members/csv", "POST", "members.create")]

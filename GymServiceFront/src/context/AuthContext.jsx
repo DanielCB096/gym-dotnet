@@ -77,9 +77,13 @@ export function AuthProvider({ children }) {
   };
 
   const isAuthenticated = !!user;
+  const hasPermission = (permission) => {
+    if (!permission || !Array.isArray(user?.permissions)) return false;
+    return user.permissions.includes('*') || user.permissions.includes(permission);
+  };
 
   return (
-    <AuthContext.Provider value={{ user, login, verifyMfaLogin, logout, isAuthenticated, loading }}>
+    <AuthContext.Provider value={{ user, login, verifyMfaLogin, logout, isAuthenticated, loading, hasPermission }}>
       {children}
     </AuthContext.Provider>
   );

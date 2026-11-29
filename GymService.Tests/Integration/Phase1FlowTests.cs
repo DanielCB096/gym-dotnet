@@ -224,7 +224,9 @@ public class Phase1FlowTests
             }, out var memberCreated));
 
             long memberId = Convert.ToInt64(memberCreated["memberId"]);
-            Assert.True(access.RegisterManualAccess(memberId, "Cortesía de recepción", "reception", out var manual));
+            Assert.False(access.RegisterManualAccess(memberId, "Cortesía de recepción", "reception", false, out var denied));
+            Assert.True(Convert.ToBoolean(denied["requiresOverride"]));
+            Assert.True(access.RegisterManualAccess(memberId, "Cortesía de recepción", "reception", true, out var manual));
             Assert.Equal(memberId, Convert.ToInt64(manual["memberId"]));
             Assert.Equal(1, Convert.ToInt32(_fx.Scalar(
                 "SELECT COUNT(*) FROM GYM_ACCESS_LOG WHERE MEMBER_ID = @m AND ACCESS_TYPE = 'manual' AND REASON = 'Cortesía de recepción'",

@@ -9,6 +9,14 @@
 
 ---
 
+## 1.7.16 (2026-11-29)
+
+- **Acceso manual con validación:** si el socio no tiene membresía activa y vigente, la API responde `requiresOverride` y no registra la entrada. El override exige `access.override`, confirmación explícita y queda auditado. La UI muestra el estado del socio y oculta la acción a quien no tiene el permiso.
+- **Congelar/Reanudar en la UI:** el modal de membresía agrega el flujo con fechas, validación 7–30 y confirmación; usa los endpoints existentes y refresca el historial.
+- **Permisos granulares en reportes:** caja exige `finance.view`; ventas `sales.view`; miembros/membresías `members.view`; asistencias `access.view`; inventario/kardex `inventory.view`; los reportes programados validan el tipo. La UI oculta exportaciones no permitidas.
+- **Validado en staging (2026-11-29):** acceso manual sin `force` → 400 y con `force` → 200; STAFF recibe 403 en caja/ventas/inventario y 200 en miembros/asistencias; UI con Congelar/Reanudar, advertencia de acceso excepcional y exportaciones filtradas. Evidencia: `docs/pruebas-staging-2026-11-29-hallazgos.md`.
+- **Pruebas:** 174/174 y build de frontend correcto.
+
 ## 1.7.15 (2026-11-29)
 
 - **Congelamiento con extensión:** al reanudar, el vencimiento se recorre por los **días realmente congelados**, sin prorratear dinero. La ventana planeada se valida entre **7 y 30 días**; si el socio reanuda antes, solo se abonan los días que estuvo pausado.

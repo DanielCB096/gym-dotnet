@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, CalendarCheck, Printer, Wallet } from 'lucide-react';
+import { AlertCircle, CalendarCheck, PauseCircle, PlayCircle, Printer, Wallet } from 'lucide-react';
 import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import Modal from './ui/Modal';
 import Button from './ui/Button';
 import Input from './ui/Input';
@@ -10,6 +11,12 @@ import ReceiptPreview from './ReceiptPreview';
 import { formatCurrency, formatDate, formatDateTime } from '../utils/format';
 
 const todayInput = () => new Date().toISOString().slice(0, 10);
+
+const daysFromToday = (days) => {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
+};
 
 const membershipLabel = {
   active: { variant: 'success', label: 'Activa' },
@@ -60,6 +67,12 @@ export default function MembershipModal({ target, plans, onClose, onSaved }) {
   const [events, setEvents] = useState([]);
   const [payments, setPayments] = useState([]);
   const [receipt, setReceipt] = useState(null);
+  const { hasPermission } = useAuth();
+  const [freezeOpen, setFreezeOpen] = useState(false);
+  const [freezeStart, setFreezeStart] = useState(todayInput());
+  const [freezeEnd, setFreezeEnd] = useState(daysFromToday(7));
+  const [freezeSaving, setFreezeSaving] = useState(false);
+  const [freezeError, setFreezeError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -145,11 +158,71 @@ export default function MembershipModal({ target, plans, onClose, onSaved }) {
     }
   };
 
+  const membershipId = history.find((item) => item.status === 'active' || item.status === 'frozen')?.id
+    ?? history[0]?.id;
+  const isFrozen = member?.membershipStatus === 'frozen';
+  const canManageFreeze = hasPermission('members.edit') && !!membershipId;
+
+  const openFreeze = () => {
+    setFreezeStart(todayInput());
+    setFreezeEnd(daysFromToday(7));
+    setFreezeError('');
+    setFreezeOpen(true);
+  };
+
+  const submitFreeze = async (event) => {
+    event.preventDefault();
+    setFreezeError('');
+
+    const start = new Date(`${freezeStart}T00:00:00`);
+    const end = new Date(`${freezeEnd}T00:00:00`);
+    const days = Math.round((end - start) / 86400000);
+    if (!Number.isFinite(days) || days < 7 || days > 30) {
+      setFreezeError('El congelamiento debe durar entre 7 y 30 días.');
+      return;
+    }
+
+    setFreezeSaving(true);
+    try {
+      const response = await api.post(`/memberships/${membershipId}/freeze`, {
+        freezeStart,
+        freezeEnd,
+      });
+      onSaved(response.data?.message || 'Membresía congelada correctamente.');
+      onClose();
+    } catch (err) {
+      setFreezeError(errorMessage(err, 'No se pudo congelar la membresía.'));
+    } finally {
+      setFreezeSaving(false);
+    }
+  };
+
+  const resumeMembership = async () => {
+    if (!window.confirm('¿Reanudar la membresía? Los días congelados se sumarán al vencimiento.')) return;
+
+    setFreezeSaving(true);
+    setFreezeError('');
+    try {
+      const response = await api.post(`/memberships/${membershipId}/resume`);
+      onSaved(response.data?.message || 'Membresía reanudada correctamente.');
+      onClose();
+    } catch (err) {
+      setFreezeError(errorMessage(err, 'No se pudo reanudar la membresía.'));
+    } finally {
+      setFreezeSaving(false);
+    }
+  };
+
   return (
     <>
       <Modal
       isOpen={!!member}
-      onClose={() => !saving && onClose()}
+      onClose={() => {
+        if (saving) return;
+        setFreezeOpen(false);
+        setFreezeError('');
+        onClose();
+      }}
       title={`Membresía · ${member?.firstName || ''} ${member?.lastName || ''}`.trim()}
       size="md"
     >
@@ -171,6 +244,97 @@ export default function MembershipModal({ target, plans, onClose, onSaved }) {
               </span>
             )}
           </div>
+
+          {canManageFreeze && (member.membershipStatus === 'active' || isFrozen) && (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Congelamiento</p>
+                  <p className="text-xs text-slate-500">
+                    Los días congelados se suman al vencimiento (7–30 días).
+                  </p>
+                </div>
+                {isFrozen ? (
+                  <Button
+                    type="button"
+                    variant="success"
+                    size="sm"
+                    icon={PlayCircle}
+                    onClick={resumeMembership}
+                    loading={freezeSaving}
+                  >
+                    Reanudar membresía
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    icon={PauseCircle}
+                    onClick={openFreeze}
+                    disabled={freezeSaving}
+                  >
+                    Congelar membresía
+                  </Button>
+                )}
+              </div>
+
+              {freezeOpen && !isFrozen && (
+                <div className="mt-3 space-y-2 border-t border-slate-200 pt-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <Input
+                      label="Desde"
+                      type="date"
+                      value={freezeStart}
+                      onChange={(event) => setFreezeStart(event.target.value)}
+                    />
+                    <Input
+                      label="Hasta"
+                      type="date"
+                      value={freezeEnd}
+                      onChange={(event) => setFreezeEnd(event.target.value)}
+                    />
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    Si reanudas antes, solo se abonan los días que estuvo pausada.
+                  </p>
+                  {freezeError && (
+                    <div className="flex items-start gap-2 rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-sm text-danger-700">
+                      <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                      <span>{freezeError}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-end gap-2">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setFreezeOpen(false)}
+                      disabled={freezeSaving}
+                    >
+                      Cancelar
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="warning"
+                      size="sm"
+                      onClick={submitFreeze}
+                      loading={freezeSaving}
+                    >
+                      Confirmar congelamiento
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {freezeError && isFrozen && (
+                <div className="mt-2 flex items-start gap-2 rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-sm text-danger-700">
+                  <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                  <span>{freezeError}</span>
+                </div>
+              )}
+            </div>
+          )}
 
           {plans.length === 0 ? (
             <div className="flex items-start gap-2 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-700">

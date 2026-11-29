@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.AspNetCore.Mvc;
 using GymService.Tools;
 using GymService.Services;
@@ -20,6 +21,18 @@ namespace GymService.Controllers
                 return BadRequest(new { success = false, message = "Servicio no disponible" });
 
             var success = DataCenter.BusinessProcess.Reports.GetScheduledReports(out var response);
+            if (success && response.TryGetValue("data", out var dataObj) && dataObj is List<Dictionary<string, object>> reports)
+            {
+                var allowed = reports
+                    .Where(report => SecurityValidation.HasPermission(
+                        userData!,
+                        ReportPermissions.ForType(Convert.ToString(report.GetValueOrDefault("reportType", "")))))
+                    .ToList();
+
+                response["data"] = allowed;
+                response["count"] = allowed.Count;
+            }
+
             return success ? Ok(response) : BadRequest(response);
         }
 
@@ -29,6 +42,11 @@ namespace GymService.Controllers
         {
             if (!SecurityValidation.ValidateAuthentication(Request, Response, out var userData, out var errorMessage))
                 return Unauthorized(new { success = false, message = errorMessage });
+
+            var reportType = Convert.ToString(reportData.GetValueOrDefault("reportType", "")) ?? "";
+            var requiredPermission = ReportPermissions.ForType(reportType);
+            if (!SecurityValidation.HasPermission(userData!, requiredPermission))
+                return StatusCode(403, new { success = false, message = "No tienes permiso para programar este reporte." });
 
             if (DataCenter.BusinessProcess.Reports == null)
                 return BadRequest(new { success = false, message = "Servicio no disponible" });
@@ -46,6 +64,19 @@ namespace GymService.Controllers
 
             if (DataCenter.BusinessProcess.Reports == null)
                 return BadRequest(new { success = false, message = "Servicio no disponible" });
+
+            if (!DataCenter.BusinessProcess.Reports.GetScheduledReports(out var allReports))
+                return BadRequest(allReports);
+
+            var report = (allReports.GetValueOrDefault("data") as List<Dictionary<string, object>>)?
+                .FirstOrDefault(item => Convert.ToInt64(item.GetValueOrDefault("id", 0)) == reportId);
+
+            if (report == null)
+                return NotFound(new { success = false, message = "Reporte no encontrado" });
+
+            var requiredPermission = ReportPermissions.ForType(Convert.ToString(report.GetValueOrDefault("reportType", "")));
+            if (!SecurityValidation.HasPermission(userData!, requiredPermission))
+                return StatusCode(403, new { success = false, message = "No tienes permiso para eliminar este reporte." });
 
             var success = DataCenter.BusinessProcess.Reports.DeleteScheduledReport(reportId, out var response);
             return success ? Ok(response) : BadRequest(response);

@@ -429,7 +429,7 @@ namespace GymService.Modules.Access
         /// <summary>
         /// Registra una entrada manual autorizada por recepción.
         /// </summary>
-        public bool RegisterManualAccess(long memberId, string reason, string deviceId, out Dictionary<string, object> response)
+        public bool RegisterManualAccess(long memberId, string reason, string deviceId, bool forceOverride, out Dictionary<string, object> response)
         {
             response = new Dictionary<string, object>();
 
@@ -460,6 +460,31 @@ namespace GymService.Modules.Access
                     return false;
                 }
 
+                var state = GetMemberAccessState(memberId);
+                if (state == null)
+                {
+                    response["success"] = false;
+                    response["message"] = "El socio no existe";
+                    return false;
+                }
+
+                var allowsEntry = ManualAccessPolicy.AllowsEntry(
+                    state.Value.MemberStatus,
+                    state.Value.MembershipStatus,
+                    state.Value.MembershipEnd,
+                    DateTime.Now);
+
+                if (!allowsEntry && !forceOverride)
+                {
+                    response["success"] = false;
+                    response["requiresOverride"] = true;
+                    response["memberStatus"] = state.Value.MemberStatus;
+                    response["membershipStatus"] = state.Value.MembershipStatus;
+                    response["membershipEnd"] = state.Value.MembershipEnd;
+                    response["message"] = "El socio no tiene una membresía activa. Confirma el acceso excepcional.";
+                    return false;
+                }
+
                 var row = member.Rows[0];
                 string memberName = $"{GetRowValue(row, member, "first_name")} {GetRowValue(row, member, "last_name")}".Trim();
 
@@ -485,7 +510,8 @@ namespace GymService.Modules.Access
                 response["success"] = true;
                 response["memberId"] = memberId;
                 response["memberName"] = memberName;
-                response["message"] = "Acceso manual registrado";
+                response["override"] = !allowsEntry;
+                response["message"] = allowsEntry ? "Acceso manual registrado" : "Acceso excepcional registrado";
                 return true;
             }
             catch (Exception ex)

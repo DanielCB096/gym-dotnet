@@ -52,8 +52,9 @@ namespace GymService.Controllers
             long memberId = request.ContainsKey("memberId") ? Convert.ToInt64(request["memberId"]) : 0L;
             string reason = Convert.ToString(request.GetValueOrDefault("reason", "")) ?? "";
             string deviceId = Convert.ToString(request.GetValueOrDefault("deviceId", "reception")) ?? "reception";
+            bool forceOverride = request.ContainsKey("force") && Convert.ToBoolean(request["force"]);
 
-            var success = DataCenter.BusinessProcess.Access.RegisterManualAccess(memberId, reason, deviceId, out var response);
+            var success = DataCenter.BusinessProcess.Access.RegisterManualAccess(memberId, reason, deviceId, forceOverride, out var response);
             return success ? Ok(response) : BadRequest(response);
         }
 

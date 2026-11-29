@@ -420,6 +420,34 @@ namespace GymService.Services
                 ["DELETE"] = "finance.reconcile"
             },
             // Reports
+            ["/api/reports/cash"] = new Dictionary<string, string>
+            {
+                ["GET"] = "finance.view"
+            },
+            ["/api/reports/sales"] = new Dictionary<string, string>
+            {
+                ["GET"] = "sales.view"
+            },
+            ["/api/reports/members"] = new Dictionary<string, string>
+            {
+                ["GET"] = "members.view"
+            },
+            ["/api/reports/memberships"] = new Dictionary<string, string>
+            {
+                ["GET"] = "members.view"
+            },
+            ["/api/reports/attendance"] = new Dictionary<string, string>
+            {
+                ["GET"] = "access.view"
+            },
+            ["/api/reports/inventory"] = new Dictionary<string, string>
+            {
+                ["GET"] = "inventory.view"
+            },
+            ["/api/reports/kardex"] = new Dictionary<string, string>
+            {
+                ["GET"] = "inventory.view"
+            },
             ["/api/reports"] = new Dictionary<string, string>
             {
                 ["GET"] = "reports.view",

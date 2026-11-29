@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, RefreshCw, Trash2, UserCheck } from 'lucide-react';
 import api from '../services/api';
 import useApiList from '../hooks/useApiList';
+import { useAuth } from '../context/AuthContext';
 import PageHeader from '../components/ui/PageHeader';
 import Table from '../components/ui/Table';
 import Button from '../components/ui/Button';
@@ -13,6 +14,7 @@ import ConfirmDialog from '../components/ui/ConfirmDialog';
 import { formatDateTime } from '../utils/format';
 
 export default function AccessLogs() {
+  const { hasPermission } = useAuth();
   const [filters, setFilters] = useState({ startDate: '', endDate: '' });
   const [applied, setApplied] = useState({ startDate: '', endDate: '' });
   const [notice, setNotice] = useState(null);
@@ -20,9 +22,15 @@ export default function AccessLogs() {
   const [cleaning, setCleaning] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
   const [manualForm, setManualForm] = useState({ memberId: '', reason: '' });
+  const [manualOverride, setManualOverride] = useState(false);
   const [manualSaving, setManualSaving] = useState(false);
   const [manualError, setManualError] = useState('');
   const [members, setMembers] = useState([]);
+  const [today] = useState(() => {
+    const date = new Date();
+    date.setHours(0, 0, 0, 0);
+    return date;
+  });
 
   useEffect(() => {
     let active = true;
@@ -44,6 +52,21 @@ export default function AccessLogs() {
     setNotice({ type, message });
     setTimeout(() => setNotice(null), 5000);
   };
+
+  const membershipStatusLabel = {
+    active: 'Activa',
+    frozen: 'Congelada',
+    cancelled: 'Cancelada',
+    expired: 'Vencida',
+    none: 'Sin membresía',
+  };
+
+  const selectedMember = members.find((member) => String(member.id) === String(manualForm.memberId));
+  const selectedHasCurrentMembership = !!selectedMember
+    && selectedMember.membershipStatus === 'active'
+    && selectedMember.membershipEnd
+    && new Date(selectedMember.membershipEnd) >= today;
+  const selectedNeedsOverride = !!selectedMember && !selectedHasCurrentMembership;
 
   const applyFilters = (event) => {
     event.preventDefault();
@@ -67,6 +90,7 @@ export default function AccessLogs() {
 
   const openManual = () => {
     setManualForm({ memberId: '', reason: '' });
+    setManualOverride(false);
     setManualError('');
     setManualOpen(true);
   };
@@ -80,6 +104,7 @@ export default function AccessLogs() {
         memberId: Number(manualForm.memberId),
         reason: manualForm.reason,
         deviceId: 'recepcion',
+        force: selectedNeedsOverride ? manualOverride : false,
       });
       notify('success', response.data?.message || 'Acceso manual registrado.');
       setManualOpen(false);
@@ -118,9 +143,11 @@ export default function AccessLogs() {
             <Button variant="outline" icon={RefreshCw} onClick={reload} disabled={loading}>
               Actualizar
             </Button>
-            <Button variant="outline" icon={UserCheck} onClick={openManual}>
-              Acceso manual
-            </Button>
+            {hasPermission('access.override') && (
+              <Button variant="outline" icon={UserCheck} onClick={openManual}>
+                Acceso manual
+              </Button>
+            )}
             <Button variant="danger" icon={Trash2} onClick={() => setConfirmClean(true)}>
               Limpiar +90 días
             </Button>
@@ -208,14 +235,39 @@ export default function AccessLogs() {
           <Select
             label="Socio"
             value={manualForm.memberId}
-            onChange={(event) => setManualForm({ ...manualForm, memberId: event.target.value })}
+            onChange={(event) => {
+              setManualForm({ ...manualForm, memberId: event.target.value });
+              setManualOverride(false);
+            }}
             options={members.map((member) => ({
               value: member.id,
-              label: `${member.firstName} ${member.lastName}${member.email ? ` · ${member.email}` : ''}`,
+              label: `${member.firstName} ${member.lastName}${member.email ? ` · ${member.email}` : ''} · ${membershipStatusLabel[member.membershipStatus] || 'Sin membresía'}`,
             }))}
             placeholder="Selecciona un socio"
             required
           />
+
+          {selectedNeedsOverride && (
+            <div className="space-y-2 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-800">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                <span>
+                  Este socio no tiene una membresía activa y vigente
+                  {selectedMember?.membershipEnd ? ` (vence ${formatDateTime(selectedMember.membershipEnd)})` : ''}.
+                  El acceso quedará registrado como excepción auditada.
+                </span>
+              </div>
+              <label className="flex items-center gap-2 text-xs font-medium">
+                <input
+                  type="checkbox"
+                  checked={manualOverride}
+                  onChange={(event) => setManualOverride(event.target.checked)}
+                  className="h-4 w-4 rounded border-warning-300 text-warning-600 focus:ring-warning-500"
+                />
+                Confirmo el acceso excepcional
+              </label>
+            </div>
+          )}
           <div>
             <label htmlFor="manualReason" className="block text-sm font-medium text-slate-700 mb-1.5">
               Motivo
@@ -242,7 +294,7 @@ export default function AccessLogs() {
             <Button variant="ghost" onClick={() => setManualOpen(false)} disabled={manualSaving}>
               Cancelar
             </Button>
-            <Button type="submit" icon={UserCheck} loading={manualSaving} disabled={!manualForm.memberId || !manualForm.reason.trim()}>
+            <Button type="submit" icon={UserCheck} loading={manualSaving} disabled={!manualForm.memberId || !manualForm.reason.trim() || (selectedNeedsOverride && !manualOverride)}>
               Registrar acceso
             </Button>
           </div>

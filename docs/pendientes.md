@@ -27,11 +27,11 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 ## Hallazgos de la simulación de día real (2026-11-29)
 
-Evidencia: [`pruebas-produccion-dia-simulado-2026-11-29.md`](pruebas-produccion-dia-simulado-2026-11-29.md).
+Evidencia: [`pruebas-produccion-dia-simulado-2026-11-29.md`](pruebas-produccion-dia-simulado-2026-11-29.md). Correcciones en 1.7.16: [`pruebas-staging-2026-11-29-hallazgos.md`](pruebas-staging-2026-11-29-hallazgos.md).
 
-- [ ] **Acceso manual:** hoy concede `granted` a vencidos, cancelados y sin plan sin validar. Decidir si es override intencional; si sí, mostrar el estado y pedir confirmación; si no, validar membresía antes de registrar.
-- [ ] **Congelar/reanudar en la UI:** el backend y el historial funcionan, pero el modal de membresía no tiene botones. Agregar flujo con fechas 7–30, validación y confirmación.
-- [ ] **Permisos de reportes:** `/api/reports/*` solo valida autenticación. Un STAFF sin `finance.view` ni caja puede exportar caja y ventas. Exigir `reports.view` y un permiso adicional para caja/finanzas; probar la matriz rol×reporte.
+- [x] **Acceso manual:** valida membresía activa y vigente; sin ella exige `force`, muestra estado y confirmación, y queda auditado. Implementado en 1.7.16.
+- [x] **Congelar/reanudar en la UI:** botones en el modal, fechas 7–30, validación y confirmación. Implementado en 1.7.16.
+- [x] **Permisos de reportes:** caja/ventas/inventario exigen su permiso; listado y borrado de reportes programados filtran por tipo. Implementado en 1.7.16.
 - [ ] **Confirmación de diferencia en caja:** al cerrar con faltante, pedir confirmación antes de cerrar o mostrar un aviso más visible.
 
 ## 1. Rebranding: retirar la marca anterior
