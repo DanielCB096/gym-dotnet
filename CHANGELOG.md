@@ -13,6 +13,7 @@
 
 - **MFA TOTP compatible con apps:** los secretos nuevos se generan en **Base32** (RFC 4648) y se verifican con HMAC-SHA1 de 6 dígitos y ventana de ±30 s. Los secretos Base64 URL-safe existentes se siguen aceptando para no invalidar cuentas.
 - **Pruebas:** 142/142, con 4 nuevas: vector RFC 6238, ida y vuelta Base32, compatibilidad Base64 heredada y longitud del secreto.
+- **Validación en staging (2026-11-29):** base restaurada de producción, 42 tablas con D, MFA Base32 de punta a punta: setup devolvió secreto de 32 caracteres y 10 códigos; el código calculado activó MFA y el login en dos pasos devolvió sesión. Ver `docs/pruebas-staging-2026-11-29.md`.
 - **Motivo:** el owner quedó sin entrada en la app porque 1.7.13 generaba el secreto en Base64; mientras tanto se usaron códigos de respaldo.
 - Incluye D (historial de membresía) ya fusionado en `main`.
 

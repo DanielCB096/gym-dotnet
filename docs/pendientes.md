@@ -84,7 +84,7 @@ o la licencia lo permite.
 - **Causa raíz:** `SetupMfa` genera el secreto TOTP como Base64 URL-safe (`Convert.ToBase64String` con `+`→`-`, `/`→`_`, sin `=`) y `VerifyTotpCode` lo decodifica como Base64. Las apps de autenticación esperan **Base32** (RFC 4648); por eso la entrada puede quedar vacía o rechazarse. Los códigos de respaldo siguen siendo válidos.
 - **Acción:** el 2026-11-29 09:19 se puso `MFA_ENABLED=0` para `owner`, se reiniciaron los intentos fallidos y se desbloqueó la cuenta. A las **09:40 se reactivó** `MFA_ENABLED=1` tras confirmar el owner que tiene los códigos de respaldo; la sesión abierta sigue activa y quedan **9 códigos**. No se tocó la contraseña. El servicio sigue healthy en 1.7.13.
 - **Riesgo:** hasta 1.7.14 el owner entra con contraseña + un código de respaldo de un solo uso; la app de autenticación sigue sin entrada TOTP. Cada código se consume.
-- **Corrección para 1.7.14:** implementada en `fix/mfa-totp-base32`: secreto nuevo en Base32 y verificación Base32, con compatibilidad de lectura para secretos Base64 existentes. Pendiente empaquetar, desplegar, reactivar la reconfiguración con QR y códigos nuevos.
+- **Corrección para 1.7.14:** implementada en `fix/mfa-totp-base32` y **validada en staging el 2026-11-29**: secreto Base32 de 32 caracteres, QR, 10 códigos y login en dos pasos con código calculado; 142/142 pruebas. Pendiente empaquetar/desplegar y reconfigurar MFA con QR y códigos nuevos.
 - **Nota:** según este documento quedaban 9 códigos de respaldo de un solo uso; si aparecen, se puede reactivar MFA antes de 1.7.14.
 
 - [x] Correo real del owner y contraseña fuerte; login verificado. Las credenciales se
