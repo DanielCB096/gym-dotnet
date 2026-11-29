@@ -9,6 +9,10 @@
 
 ---
 
+## Producción 2026-11-29
+
+- **MFA del owner desactivado temporalmente:** la app de autenticación no mostraba la entrada y no había código TOTP. Causa: el secreto se genera en Base64 URL-safe y las apps esperan Base32. Se puso `MFA_ENABLED=0` para `owner` a las 09:19, sin tocar la contraseña; el servicio sigue healthy en 1.7.13. Se corrige en 1.7.14 y se reactiva MFA con QR nuevo y códigos de respaldo.
+
 ## Producción 2026-11-28
 
 - **Despliegue 1.7.9 → 1.7.13:** MSI instalado con `msiexec` (exit 0), respaldo completo verificado y carpeta de rollback. Servicio `Running`, `/health` 200, versión 1.7.13, 14/14 módulos, `audit.view`, 41 tablas y endpoints sin token en 401. `appsettings`, cuenta de servicio y acciones de error se conservaron. Evidencia: `docs/despliegue-1.7.13-2026-11-28.md`.
