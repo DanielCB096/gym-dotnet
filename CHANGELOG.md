@@ -12,6 +12,7 @@
 ## 1.7.14 (2026-11-29)
 
 - **Desplegado en producción (2026-11-29 10:00):** 1.7.13 → 1.7.14 con respaldo verificado y rollback; `/health` 200, 14/14 módulos, 42 tablas y `audit.view`. Incidente: el primer MSI se generó con `-SkipFrontend` y quedó sin `wwwroot/index.html` (panel 404); se copió `GymServiceFront/dist`, se reinició el servicio y se reconstruyó el MSI completo. Evidencia: `docs/despliegue-1.7.14-2026-11-29.md`.
+- **Humo de producción (2026-11-29):** aprobado con un socio temporal: alta con plan (`created`), pago/renovación (`renewed`, $500), acceso manual (`granted`) y línea de tiempo de D. Los datos de prueba se eliminaron y los conteos volvieron a 0. Evidencia: `docs/pruebas-produccion-2026-11-29.md`.
 - **MFA TOTP compatible con apps:** los secretos nuevos se generan en **Base32** (RFC 4648) y se verifican con HMAC-SHA1 de 6 dígitos y ventana de ±30 s. Los secretos Base64 URL-safe existentes se siguen aceptando para no invalidar cuentas.
 - **Pruebas:** 142/142, con 4 nuevas: vector RFC 6238, ida y vuelta Base32, compatibilidad Base64 heredada y longitud del secreto.
 - **Validación en staging (2026-11-29):** base restaurada de producción, 42 tablas con D, MFA Base32 de punta a punta: setup devolvió secreto de 32 caracteres y 10 códigos; el código calculado activó MFA y el login en dos pasos devolvió sesión. Ver `docs/pruebas-staging-2026-11-29.md`.

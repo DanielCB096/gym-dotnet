@@ -34,6 +34,7 @@
 - Conteos iguales: 0 socios, 0 membresías, 0 pagos, 0 accesos, 0 ventas.
 - Ruta, cuenta `NT SERVICE\centrofitgymservice`, dependencias y acciones de error sin cambios.
 - Sin errores en el log de arranque.
+- **Humo de producción (2026-11-29):** socio temporal, alta con plan, pago/renovación, acceso manual y línea de tiempo de D; datos eliminados. Ver [`pruebas-produccion-2026-11-29.md`](pruebas-produccion-2026-11-29.md).
 
 ## 5. Incidente: panel 404 tras el primer MSI
 

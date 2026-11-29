@@ -17,7 +17,7 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 **1.7.14:** desplegado el 2026-11-29 10:00 (1.7.13 → 1.7.14): D (historial) y corrección TOTP Base32; healthy, 42 tablas y `audit.view`. El primer MSI se generó sin `wwwroot/index.html` (panel 404); se restauró el frontend desde `GymServiceFront/dist` y se reconstruyó el MSI. Evidencia: [`despliegue-1.7.14-2026-11-29.md`](despliegue-1.7.14-2026-11-29.md).
 
-Pendiente: reconfigurar **MFA** con el QR Base32 y 10 códigos nuevos; humo con credenciales (acceso de socio y pago); y el **backfill marcado** de D. No se crearon socios ni pagos de prueba en producción porque la base no tiene socios.
+**MFA** reconfigurado con QR Base32 y verificado con login por app (10:23; 10 códigos). **Humo de producción (2026-11-29):** aprobado con un socio temporal; alta con plan, pago/renovación, acceso manual y línea de tiempo de D; los datos de prueba se eliminaron. Evidencia: [`pruebas-produccion-2026-11-29.md`](pruebas-produccion-2026-11-29.md). **Backfill de D:** no hay membresías históricas (0), no aplica hasta que existan datos. Pendiente: decisión sobre el congelamiento y evaluar C1.
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
