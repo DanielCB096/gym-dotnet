@@ -15,7 +15,7 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 Runbook y MSI 1.7.13 preparados. Artefacto: `artifacts/GymService-1.7.13-win-x64.msi` (48.35 MB). **Desplegado en producción el 2026-11-28 09:09** (1.7.9 → 1.7.13, healthy, respaldo verificado). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
 
-Pendiente del despliegue: humo con credenciales reales (login del owner, acceso de socio y pago de prueba). El **MFA del owner quedó desactivado temporalmente el 2026-11-29** (ver sección 2). No se crearon socios ni pagos de prueba en producción porque la base no tiene socios. D (historial) no va en este MSI; se entrega en 1.7.14 con el backfill.
+Pendiente del despliegue: humo con credenciales reales (login del owner, acceso de socio y pago de prueba). El **MFA del owner se desactivó y se reactivó el mismo día** con códigos de respaldo (ver sección 2). No se crearon socios ni pagos de prueba en producción porque la base no tiene socios. D (historial) no va en este MSI; se entrega en 1.7.14 con el backfill.
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
@@ -82,8 +82,8 @@ o la licencia lo permite.
 
 - **Síntoma:** el owner no podía entrar; la app de autenticación no mostraba la entrada `CentroFit:daniel.cb096@gmail.com` y no había código que usar.
 - **Causa raíz:** `SetupMfa` genera el secreto TOTP como Base64 URL-safe (`Convert.ToBase64String` con `+`→`-`, `/`→`_`, sin `=`) y `VerifyTotpCode` lo decodifica como Base64. Las apps de autenticación esperan **Base32** (RFC 4648); por eso la entrada puede quedar vacía o rechazarse. Los códigos de respaldo siguen siendo válidos.
-- **Acción:** el 2026-11-29 09:19 se puso `MFA_ENABLED=0` para `owner`, se reiniciaron los intentos fallidos y se desbloqueó la cuenta. El servicio sigue healthy en 1.7.13. No se tocó la contraseña.
-- **Riesgo:** el login del owner queda solo con contraseña hasta corregir y reactivar MFA. La base no tiene socios y el servicio es local/LAN.
+- **Acción:** el 2026-11-29 09:19 se puso `MFA_ENABLED=0` para `owner`, se reiniciaron los intentos fallidos y se desbloqueó la cuenta. A las **09:40 se reactivó** `MFA_ENABLED=1` tras confirmar el owner que tiene los códigos de respaldo; la sesión abierta sigue activa y quedan **9 códigos**. No se tocó la contraseña. El servicio sigue healthy en 1.7.13.
+- **Riesgo:** hasta 1.7.14 el owner entra con contraseña + un código de respaldo de un solo uso; la app de autenticación sigue sin entrada TOTP. Cada código se consume.
 - **Corrección para 1.7.14:** generar el secreto en Base32 y verificar Base32; mantener compatibilidad de lectura con secretos Base64 existentes. Probar alta, login y códigos de respaldo. Después reactivar MFA, escanear el QR y guardar los códigos nuevos.
 - **Nota:** según este documento quedaban 9 códigos de respaldo de un solo uso; si aparecen, se puede reactivar MFA antes de 1.7.14.
 
