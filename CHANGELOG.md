@@ -9,6 +9,14 @@
 
 ---
 
+## 1.7.15 (2026-11-29)
+
+- **Congelamiento con extensión:** al reanudar, el vencimiento se recorre por los **días realmente congelados**, sin prorratear dinero. La ventana planeada se valida entre **7 y 30 días**; si el socio reanuda antes, solo se abonan los días que estuvo pausado.
+- **Auditoría:** el evento `resumed` guarda vencimiento anterior/nuevo y los días abonados; `FreezeMembership` registra la duración planeada.
+- **Validaciones:** no se congela una membresía que no esté activa ni se reanuda una que no esté congelada.
+- **Validado en staging (2026-11-29):** 7 días congelados → vencimiento +7 (`2026-12-29 → 2027-01-05`); 6 días rechazado con 400; reanudación inmediata abona 0 días. Eventos con vencimiento anterior/nuevo y detalle de días.
+- **Pruebas:** 150/150, con cobertura de rangos, extensión y días reales.
+
 ## 1.7.14 (2026-11-29)
 
 - **Desplegado en producción (2026-11-29 10:00):** 1.7.13 → 1.7.14 con respaldo verificado y rollback; `/health` 200, 14/14 módulos, 42 tablas y `audit.view`. Incidente: el primer MSI se generó con `-SkipFrontend` y quedó sin `wwwroot/index.html` (panel 404); se copió `GymServiceFront/dist`, se reinició el servicio y se reconstruyó el MSI completo. Evidencia: `docs/despliegue-1.7.14-2026-11-29.md`.

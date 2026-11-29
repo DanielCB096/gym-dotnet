@@ -21,7 +21,7 @@ Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](hando
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
-**D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal coincide con la base. El alta con plan ya registra `created`. Pendiente: backfill marcado y decisión sobre el congelamiento.
+**D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal coincide con la base. El alta con plan ya registra `created`. Backfill: no aplica (0 membresías históricas). **Congelamiento resuelto en 1.7.15:** al reanudar se extiende el vencimiento por los días reales (7–30), validado en staging; pendiente desplegar.
 
 ## 1. Rebranding: retirar la marca anterior
 

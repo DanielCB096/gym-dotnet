@@ -1130,6 +1130,27 @@ namespace GymService.Modules.Members
             try
             {
                 var membership = GetMembershipState(membershipId);
+                if (membership == null)
+                {
+                    response["success"] = false;
+                    response["message"] = "La membresía no existe";
+                    return false;
+                }
+
+                if (!string.Equals(membership.Value.Status, "active", StringComparison.OrdinalIgnoreCase))
+                {
+                    response["success"] = false;
+                    response["message"] = "Solo se puede congelar una membresía activa";
+                    return false;
+                }
+
+                if (!MembershipFreezePolicy.TryGetDays(freezeStart, freezeEnd, out var freezeDays, out var freezeError))
+                {
+                    response["success"] = false;
+                    response["message"] = freezeError;
+                    return false;
+                }
+
                 var session = _tools.CreateSession(SubModule, CurrentUser.ForAudit);
                 session.UpdateObjectChanges(new GYM_MEMBERSHIPS
                 {
@@ -1139,14 +1160,11 @@ namespace GymService.Modules.Members
                     FREEZE_END = freezeEnd
                 });
 
-                if (membership != null)
-                {
-                    session.InsertObject(NuevoEvento(membership.Value.MemberId, membershipId,
-                        "frozen", DateTime.Now, membership.Value.PlanId,
-                        membership.Value.EndDate, membership.Value.EndDate,
-                        null, null, "Congelamiento",
-                        $"desde={freezeStart:yyyy-MM-dd};hasta={freezeEnd:yyyy-MM-dd}"));
-                }
+                session.InsertObject(NuevoEvento(membership.Value.MemberId, membershipId,
+                    "frozen", DateTime.Now, membership.Value.PlanId,
+                    membership.Value.EndDate, membership.Value.EndDate,
+                    null, null, "Congelamiento",
+                    $"desde={freezeStart:yyyy-MM-dd};hasta={freezeEnd:yyyy-MM-dd};dias={freezeDays}"));
 
                 if (session.TryExecute().IsError)
                 {
@@ -1179,22 +1197,62 @@ namespace GymService.Modules.Members
             try
             {
                 var membership = GetMembershipState(membershipId);
+                if (membership == null)
+                {
+                    response["success"] = false;
+                    response["message"] = "La membresía no existe";
+                    return false;
+                }
+
+                if (!string.Equals(membership.Value.Status, "frozen", StringComparison.OrdinalIgnoreCase))
+                {
+                    response["success"] = false;
+                    response["message"] = "La membresía no está congelada";
+                    return false;
+                }
+
+                if (!membership.Value.FreezeStart.HasValue || !membership.Value.FreezeEnd.HasValue)
+                {
+                    response["success"] = false;
+                    response["message"] = "La membresía no tiene fechas de congelamiento";
+                    return false;
+                }
+
+                if (!MembershipFreezePolicy.TryGetDays(
+                        membership.Value.FreezeStart.Value,
+                        membership.Value.FreezeEnd.Value,
+                        out var plannedDays,
+                        out var freezeError))
+                {
+                    response["success"] = false;
+                    response["message"] = freezeError;
+                    return false;
+                }
+
+                var resumedAt = DateTime.Now;
+                var actualDays = MembershipFreezePolicy.GetActualDays(
+                    membership.Value.FreezeStart.Value,
+                    membership.Value.FreezeEnd.Value,
+                    resumedAt);
+
+                var previousEnd = membership.Value.EndDate;
+                var newEnd = MembershipFreezePolicy.Extend(previousEnd, actualDays);
+
                 var session = _tools.CreateSession(SubModule, CurrentUser.ForAudit);
                 session.UpdateObjectChanges(new GYM_MEMBERSHIPS
                 {
                     ID = membershipId,
                     STATUS = "active",
+                    END_DATE = newEnd,
                     FREEZE_START = null,
                     FREEZE_END = null
                 });
 
-                if (membership != null)
-                {
-                    session.InsertObject(NuevoEvento(membership.Value.MemberId, membershipId,
-                        "resumed", DateTime.Now, membership.Value.PlanId,
-                        membership.Value.EndDate, membership.Value.EndDate,
-                        null, null, "Reanudación"));
-                }
+                session.InsertObject(NuevoEvento(membership.Value.MemberId, membershipId,
+                    "resumed", resumedAt, membership.Value.PlanId,
+                    previousEnd, newEnd,
+                    null, null, "Reanudación",
+                    $"dias={actualDays};plan={plannedDays};reanudado={resumedAt:yyyy-MM-dd HH:mm}"));
 
                 if (session.TryExecute().IsError)
                 {
@@ -1206,6 +1264,8 @@ namespace GymService.Modules.Members
 
                 response["success"] = true;
                 response["message"] = "Membresía reanudada exitosamente";
+                response["daysExtended"] = actualDays;
+                response["newEndDate"] = newEnd;
                 return true;
             }
             catch (Exception ex)
@@ -1683,15 +1743,19 @@ namespace GymService.Modules.Members
             );
         }
 
-        private (long Id, long MemberId, long PlanId, string Status, DateTime StartDate, DateTime EndDate)? GetMembershipState(long membershipId)
+        private (long Id, long MemberId, long PlanId, string Status, DateTime StartDate, DateTime EndDate,
+                 DateTime? FreezeStart, DateTime? FreezeEnd)? GetMembershipState(long membershipId)
         {
             var result = _tools.ExecuteQueryResultSet(
-                "SELECT ID, MEMBER_ID, PLAN_ID, STATUS, START_DATE, END_DATE FROM GYM_MEMBERSHIPS WHERE ID = ?", membershipId);
+                "SELECT ID, MEMBER_ID, PLAN_ID, STATUS, START_DATE, END_DATE, FREEZE_START, FREEZE_END " +
+                "FROM GYM_MEMBERSHIPS WHERE ID = ?", membershipId);
 
             if (result == null || result.Rows.Count == 0)
                 return null;
 
             var row = result.Rows[0];
+            var freezeStartValue = GetRowValue(row, result, "freeze_start");
+            var freezeEndValue = GetRowValue(row, result, "freeze_end");
 
             return (
                 Convert.ToInt64(GetRowValue(row, result, "id")),
@@ -1699,7 +1763,13 @@ namespace GymService.Modules.Members
                 Convert.ToInt64(GetRowValue(row, result, "plan_id")),
                 Convert.ToString(GetRowValue(row, result, "status")) ?? "",
                 Convert.ToDateTime(GetRowValue(row, result, "start_date")),
-                Convert.ToDateTime(GetRowValue(row, result, "end_date"))
+                Convert.ToDateTime(GetRowValue(row, result, "end_date")),
+                freezeStartValue == null || freezeStartValue == DBNull.Value
+                    ? null
+                    : Convert.ToDateTime(freezeStartValue),
+                freezeEndValue == null || freezeEndValue == DBNull.Value
+                    ? null
+                    : Convert.ToDateTime(freezeEndValue)
             );
         }
 
