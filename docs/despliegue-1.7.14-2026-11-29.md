@@ -45,7 +45,7 @@
 ## 6. MFA
 
 - El owner completó la reconfiguración a las **10:20:55**: `MFA_ENABLED=1`, secreto **Base32 de 32 caracteres** y **10 códigos nuevos**; los 8 códigos anteriores quedaron inválidos.
-- Pendiente: verificar un login completo cerrando sesión y entrando con el código de la app. Si la app muestra códigos, el enlace quedó correcto.
+- **Verificado (2026-11-29 10:23):** el owner cerró sesión y entró con el código de la app; sesión `6001` creada y **10 códigos intactos**. MFA corregido y cerrado.
 - Validación previa en staging: [`pruebas-staging-2026-11-29.md`](pruebas-staging-2026-11-29.md).
 
 ## 7. Rollback

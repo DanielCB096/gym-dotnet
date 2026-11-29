@@ -86,7 +86,7 @@ o la licencia lo permite.
 - **Causa raíz:** `SetupMfa` generaba el secreto TOTP como Base64 URL-safe y `VerifyTotpCode` lo decodificaba como Base64. Las apps de autenticación esperan **Base32** (RFC 4648); por eso la entrada podía quedar vacía o rechazarse.
 - **Acción:** el 2026-11-29 09:19 se desactivó MFA para entrar; a las 09:40 se reactivó con los códigos de respaldo y el owner entró a las 09:47 usando uno. Con 1.7.14 desplegado, a las **10:04** se desactivó de nuevo y el owner completó la reconfiguración a las **10:20:55**: `MFA_ENABLED=1`, secreto **Base32 de 32 caracteres** y **10 códigos nuevos**. Los 8 códigos anteriores quedaron inválidos.
 - **Corrección 1.7.14:** implementada en `fix/mfa-totp-base32` y validada en staging (secreto Base32, QR, 10 códigos y login en dos pasos con código calculado; 142/142 pruebas). **Desplegada en producción** el 2026-11-29 10:00 (healthy, 42 tablas).
-- **Pendiente:** verificar un login completo cerrando sesión y entrando con el código de la app. Si la app muestra códigos, el secreto quedó bien enlazado.
+- **Verificado (2026-11-29 10:23):** el owner cerró sesión y entró con el código de la app; se creó la sesión `6001` y los **10 códigos siguen intactos**. Incidente cerrado.
 
 - [x] Correo real del owner y contraseña fuerte; login verificado. Las credenciales se
       guardan fuera de Git y el archivo temporal debe moverse a un gestor de contraseñas.
