@@ -1046,10 +1046,7 @@ namespace GymService.Modules.Identity
                 }
 
                 // Generate secret
-                var bytes = new byte[20];
-                using var rng = RandomNumberGenerator.Create();
-                rng.GetBytes(bytes);
-                var secret = Convert.ToBase64String(bytes).Replace("+", "-").Replace("/", "_").Replace("=", "");
+                var secret = TotpSecretCodec.Generate();
 
                 // Generate QR code URI
                 var email = GetUserEmail(userId);
@@ -2188,15 +2185,8 @@ namespace GymService.Modules.Identity
         {
             try
             {
-                // Decode secret (URL-safe Base64, sin padding)
-                var normalizedSecret = secret.Replace("-", "+").Replace("_", "/");
-                switch (normalizedSecret.Length % 4)
-                {
-                    case 2: normalizedSecret += "=="; break;
-                    case 3: normalizedSecret += "="; break;
-                }
-
-                var secretBytes = Convert.FromBase64String(normalizedSecret);
+                // El secreto puede ser Base32 (nuevo) o Base64 URL-safe (heredado).
+                var secretBytes = TotpSecretCodec.Decode(secret);
 
                 // Get current time step
                 var time = DateTime.UtcNow;
@@ -2208,20 +2198,7 @@ namespace GymService.Modules.Identity
                 for (long offset = -1; offset <= 1; offset++)
                 {
                     var counter = timeStep + offset;
-                    var counterBytes = BitConverter.GetBytes(counter).Reverse().ToArray();
-
-                    using var hmac = new HMACSHA1(secretBytes);
-                    var hash = hmac.ComputeHash(counterBytes);
-
-                    // Dynamic truncation
-                    var offset2 = hash[hash.Length - 1] & 0x0F;
-                    var binary = ((hash[offset2] & 0x7F) << 24)
-                                | ((hash[offset2 + 1] & 0xFF) << 16)
-                                | ((hash[offset2 + 2] & 0xFF) << 8)
-                                | (hash[offset2 + 3] & 0xFF);
-
-                    var otp = binary % 1000000;
-                    var otpString = otp.ToString("D6");
+                    var otpString = TotpSecretCodec.ComputeCode(secretBytes, counter);
 
                     if (otpString == code)
                         return true;

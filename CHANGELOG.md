@@ -9,6 +9,13 @@
 
 ---
 
+## 1.7.14 (2026-11-29)
+
+- **MFA TOTP compatible con apps:** los secretos nuevos se generan en **Base32** (RFC 4648) y se verifican con HMAC-SHA1 de 6 dígitos y ventana de ±30 s. Los secretos Base64 URL-safe existentes se siguen aceptando para no invalidar cuentas.
+- **Pruebas:** 142/142, con 4 nuevas: vector RFC 6238, ida y vuelta Base32, compatibilidad Base64 heredada y longitud del secreto.
+- **Motivo:** el owner quedó sin entrada en la app porque 1.7.13 generaba el secreto en Base64; mientras tanto se usaron códigos de respaldo.
+- Incluye D (historial de membresía) ya fusionado en `main`.
+
 ## Producción 2026-11-29
 
 - **MFA del owner desactivado y reactivado el mismo día:** la app de autenticación no mostraba la entrada y no había código TOTP. Causa: el secreto se genera en Base64 URL-safe y las apps esperan Base32. Se puso `MFA_ENABLED=0` a las 09:19 y se reactivó `MFA_ENABLED=1` a las 09:40 con los códigos de respaldo (9 disponibles); la contraseña no se tocó y el servicio sigue healthy en 1.7.13. Se corrige en 1.7.14 y se reconfigura con QR nuevo.
