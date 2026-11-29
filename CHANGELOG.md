@@ -20,7 +20,7 @@
 
 ## Producción 2026-11-29
 
-- **MFA del owner desactivado y reactivado el mismo día:** la app de autenticación no mostraba la entrada y no había código TOTP. Causa: el secreto se genera en Base64 URL-safe y las apps esperan Base32. Se puso `MFA_ENABLED=0` a las 09:19 y se reactivó `MFA_ENABLED=1` a las 09:40 con los códigos de respaldo (9 disponibles); la contraseña no se tocó y el servicio sigue healthy en 1.7.13. Se corrige en 1.7.14 y se reconfigura con QR nuevo.
+- **MFA del owner corregido y reconfigurado:** la app de autenticación no mostraba la entrada y no había código TOTP. Causa: 1.7.13 generaba el secreto en Base64 URL-safe y las apps esperan Base32. Se desactivó MFA a las 09:19, se reactivó con códigos de respaldo a las 09:40 y, ya con 1.7.14, el owner completó la reconfiguración a las **10:20:55**: secreto Base32 de 32 caracteres y **10 códigos nuevos**. La contraseña no se tocó.
 
 ## Producción 2026-11-28
 

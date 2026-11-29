@@ -44,8 +44,8 @@
 
 ## 6. MFA
 
-- El secreto MFA del owner sigue siendo el Base64 heredado y los **8 códigos de respaldo** siguen válidos.
-- Para reconfigurar sin gastar códigos, se puso `MFA_ENABLED=0` temporalmente a las 10:04. El owner debe entrar a **Seguridad → Configurar MFA**, escanear el QR Base32 y guardar los 10 códigos nuevos.
+- El owner completó la reconfiguración a las **10:20:55**: `MFA_ENABLED=1`, secreto **Base32 de 32 caracteres** y **10 códigos nuevos**; los 8 códigos anteriores quedaron inválidos.
+- Pendiente: verificar un login completo cerrando sesión y entrando con el código de la app. Si la app muestra códigos, el enlace quedó correcto.
 - Validación previa en staging: [`pruebas-staging-2026-11-29.md`](pruebas-staging-2026-11-29.md).
 
 ## 7. Rollback
