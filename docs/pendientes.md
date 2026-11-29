@@ -11,11 +11,13 @@ Borrador de paquete, precios de referencia, discurso y cláusulas: [`comercial-d
 
 Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](handoff-casa.md).
 
-## 0. Despliegue 1.7.13
+## 0. Despliegue 1.7.13 y 1.7.14
 
-Runbook y MSI 1.7.13 preparados. Artefacto: `artifacts/GymService-1.7.13-win-x64.msi` (48.35 MB). **Desplegado en producción el 2026-11-28 09:09** (1.7.9 → 1.7.13, healthy, respaldo verificado). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
+**1.7.13:** desplegado el 2026-11-28 09:09 (1.7.9 → 1.7.13). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
 
-Pendiente del despliegue: humo con credenciales reales (login del owner, acceso de socio y pago de prueba). El **MFA del owner se desactivó y se reactivó el mismo día** con códigos de respaldo (ver sección 2). No se crearon socios ni pagos de prueba en producción porque la base no tiene socios. D (historial) no va en este MSI; se entrega en 1.7.14 con el backfill.
+**1.7.14:** desplegado el 2026-11-29 10:00 (1.7.13 → 1.7.14): D (historial) y corrección TOTP Base32; healthy, 42 tablas y `audit.view`. El primer MSI se generó sin `wwwroot/index.html` (panel 404); se restauró el frontend desde `GymServiceFront/dist` y se reconstruyó el MSI. Evidencia: [`despliegue-1.7.14-2026-11-29.md`](despliegue-1.7.14-2026-11-29.md).
+
+Pendiente: reconfigurar **MFA** con el QR Base32 y 10 códigos nuevos; humo con credenciales (acceso de socio y pago); y el **backfill marcado** de D. No se crearon socios ni pagos de prueba en producción porque la base no tiene socios.
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
@@ -78,14 +80,13 @@ o la licencia lo permite.
 
 ## 2. Otros pendientes de entrega
 
-### MFA del owner desactivado temporalmente (2026-11-29)
+### MFA del owner: corrección desplegada y reconfiguración pendiente (2026-11-29)
 
 - **Síntoma:** el owner no podía entrar; la app de autenticación no mostraba la entrada `CentroFit:daniel.cb096@gmail.com` y no había código que usar.
-- **Causa raíz:** `SetupMfa` genera el secreto TOTP como Base64 URL-safe (`Convert.ToBase64String` con `+`→`-`, `/`→`_`, sin `=`) y `VerifyTotpCode` lo decodifica como Base64. Las apps de autenticación esperan **Base32** (RFC 4648); por eso la entrada puede quedar vacía o rechazarse. Los códigos de respaldo siguen siendo válidos.
-- **Acción:** el 2026-11-29 09:19 se puso `MFA_ENABLED=0` para `owner`, se reiniciaron los intentos fallidos y se desbloqueó la cuenta. A las **09:40 se reactivó** `MFA_ENABLED=1` tras confirmar el owner que tiene los códigos de respaldo; la sesión abierta sigue activa y quedan **9 códigos**. No se tocó la contraseña. El servicio sigue healthy en 1.7.13.
-- **Riesgo:** hasta 1.7.14 el owner entra con contraseña + un código de respaldo de un solo uso; la app de autenticación sigue sin entrada TOTP. Cada código se consume.
-- **Corrección para 1.7.14:** implementada en `fix/mfa-totp-base32` y **validada en staging el 2026-11-29**: secreto Base32 de 32 caracteres, QR, 10 códigos y login en dos pasos con código calculado; 142/142 pruebas. Pendiente empaquetar/desplegar y reconfigurar MFA con QR y códigos nuevos.
-- **Nota:** según este documento quedaban 9 códigos de respaldo de un solo uso; si aparecen, se puede reactivar MFA antes de 1.7.14.
+- **Causa raíz:** `SetupMfa` generaba el secreto TOTP como Base64 URL-safe y `VerifyTotpCode` lo decodificaba como Base64. Las apps de autenticación esperan **Base32** (RFC 4648); por eso la entrada podía quedar vacía o rechazarse. Los códigos de respaldo seguían siendo válidos.
+- **Acción:** el 2026-11-29 09:19 se desactivó MFA para `owner` y se desbloqueó la cuenta; a las 09:40 se reactivó con los códigos de respaldo. El owner entró a las 09:47 usando uno (quedaron **8**). A las **10:04**, ya con 1.7.14 desplegado, se volvió a desactivar para reconfigurar MFA sin gastar más códigos.
+- **Corrección 1.7.14:** implementada en `fix/mfa-totp-base32` y **validada en staging**: secreto Base32 de 32 caracteres, QR, 10 códigos y login en dos pasos con código calculado; 142/142 pruebas. **Desplegada en producción** el 2026-11-29 10:00 (healthy, 42 tablas).
+- **Pendiente:** entrar a **Seguridad → Configurar MFA**, escanear el QR Base32 y guardar los **10 códigos nuevos**. Los 8 códigos anteriores quedan inválidos al completar el nuevo alta. Mientras tanto, MFA está desactivado y la contraseña sigue intacta.
 
 - [x] Correo real del owner y contraseña fuerte; login verificado. Las credenciales se
       guardan fuera de Git y el archivo temporal debe moverse a un gestor de contraseñas.
