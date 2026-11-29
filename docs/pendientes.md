@@ -11,17 +11,19 @@ Borrador de paquete, precios de referencia, discurso y cláusulas: [`comercial-d
 
 Instrucciones para la IA que continúe con SQL Server: [`handoff-casa.md`](handoff-casa.md).
 
-## 0. Despliegue 1.7.13 y 1.7.14
+## 0. Despliegue 1.7.13, 1.7.14 y 1.7.15
 
 **1.7.13:** desplegado el 2026-11-28 09:09 (1.7.9 → 1.7.13). Evidencia: [`despliegue-1.7.13-2026-11-28.md`](despliegue-1.7.13-2026-11-28.md).
 
 **1.7.14:** desplegado el 2026-11-29 10:00 (1.7.13 → 1.7.14): D (historial) y corrección TOTP Base32; healthy, 42 tablas y `audit.view`. El primer MSI se generó sin `wwwroot/index.html` (panel 404); se restauró el frontend desde `GymServiceFront/dist` y se reconstruyó el MSI. Evidencia: [`despliegue-1.7.14-2026-11-29.md`](despliegue-1.7.14-2026-11-29.md).
 
-**MFA** reconfigurado con QR Base32 y verificado con login por app (10:23; 10 códigos). **Humo de producción (2026-11-29):** aprobado con un socio temporal; alta con plan, pago/renovación, acceso manual y línea de tiempo de D; los datos de prueba se eliminaron. Evidencia: [`pruebas-produccion-2026-11-29.md`](pruebas-produccion-2026-11-29.md). **Backfill de D:** no hay membresías históricas (0), no aplica hasta que existan datos. Pendiente: decisión sobre el congelamiento y evaluar C1.
+**1.7.15:** desplegado el 2026-11-29 12:37 (1.7.14 → 1.7.15): congelamiento que extiende el vencimiento por los días reales (7–30). Prueba real: 7 días → `2026-12-29 → 2027-01-05`; datos temporales eliminados. Evidencia: [`despliegue-1.7.15-2026-11-29.md`](despliegue-1.7.15-2026-11-29.md).
+
+**MFA** reconfigurado con QR Base32 y verificado con login por app (10:23; 10 códigos). **Humo de producción (2026-11-29):** aprobado con un socio temporal; alta con plan, pago/renovación, acceso manual y línea de tiempo de D; los datos de prueba se eliminaron. Evidencia: [`pruebas-produccion-2026-11-29.md`](pruebas-produccion-2026-11-29.md). **Backfill de D:** no hay membresías históricas (0), no aplica hasta que existan datos. **C1:** pospuesta hasta tener socios reales.
 
 **Validación de staging (2026-11-28):** el binario 1.7.13 arrancó healthy sobre una copia de producción (`GymManager_Staging`), migró sin errores y agregó `audit.view`. El servicio de producción sigue en 1.7.9. Ver [`pruebas-staging-2026-11-28.md`](pruebas-staging-2026-11-28.md).
 
-**D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal coincide con la base. El alta con plan ya registra `created`. Backfill: no aplica (0 membresías históricas). **Congelamiento resuelto en 1.7.15:** al reanudar se extiende el vencimiento por los días reales (7–30), validado en staging; pendiente desplegar.
+**D probado en vivo (2026-11-28):** alta, dos renovaciones encadenadas, congelar/reanudar, cancelar con motivo y pago; la línea de tiempo del modal coincide con la base. El alta con plan ya registra `created`. Backfill: no aplica (0 membresías históricas). **Congelamiento resuelto en 1.7.15:** al reanudar se extiende el vencimiento por los días reales (7–30); **desplegado y probado en producción el 2026-11-29**.
 
 ## 1. Rebranding: retirar la marca anterior
 
