@@ -36,7 +36,7 @@ namespace GymService.Services
             _licensePath = Path.Combine(directory, "licencia.sml");
             _statePath = Path.Combine(directory, "licencia-estado.json");
             var publicKeyPath = Path.Combine(baseDirectory, "licencia-publica.pem");
-            _publicKeyPem = !string.IsNullOrWhiteSpace(publicKeyPem)
+            _publicKeyPem = publicKeyPem is not null
                 ? publicKeyPem
                 : File.Exists(publicKeyPath) ? File.ReadAllText(publicKeyPath) : string.Empty;
             _now = now ?? (() => DateTime.Now);

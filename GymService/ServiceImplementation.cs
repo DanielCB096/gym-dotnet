@@ -40,6 +40,7 @@ namespace GymService
                 // Store configuration in DataCenter
                 DataCenter.Configuration = _configuration;
                 DataCenter.LicenseService = new LicenseService(_configuration);
+                DataCenter.HealthReportService = new HealthReportService(DataCenter.LicenseService);
 
                 // Initialize database connection
                 if (!InitializeDatabase())
@@ -58,6 +59,8 @@ namespace GymService
 
                 // Start web server (Kestrel)
                 StartWebServer();
+
+                try { DataCenter.HealthReportService!.Write(); } catch (Exception ex) { Logger.AddErrorSubModule("ServiceImplementation", $"No se pudo escribir health.json: {ex.Message}"); }
 
                 Logger.AddInfo(AxNLS.Data(DataCenter.NLS_ASSEMBLY_CODE, 2002, "GymService iniciado correctamente"));
             }

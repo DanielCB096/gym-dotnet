@@ -52,6 +52,9 @@ namespace GymService
         // Licencia offline compartida (solo aviso)
         public static LicenseService? LicenseService { get; set; }
 
+        // Reporte de salud para soporte y panel del dueño
+        public static HealthReportService? HealthReportService { get; set; }
+
         // Business process modules (lazy initialized)
         public static BusinessProcess BusinessProcess { get; } = new BusinessProcess();
 
@@ -67,6 +70,7 @@ namespace GymService
             DatabaseService = null;
             EmailService = null;
             LicenseService = null;
+            HealthReportService = null;
 
             // Los modulos guardan un DatabaseTools ligado al manager desconectado:
             // hay que soltarlos para que no se reutilicen tras un Stop().

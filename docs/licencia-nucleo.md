@@ -42,6 +42,12 @@ dotnet run --project src/SistemaMaestro.Cli -- issue `
 El GET devuelve `status` (`level`, `title`, `detail`, `trialDaysRemaining`,
 `supportUntil`, `showWarning`) y las rutas del archivo.
 
+## Salud
+
+- `health.json` se escribe al arrancar con producto `centrofit`, versión, licencia y avisos.
+- `GET /api/health/report` lo regenera y devuelve; permiso `admin.settings`.
+- Centro Fit aún no tiene respaldo de SQL Server integrado; el reporte lo declara como aviso.
+
 ## Pruebas
 
 - `LicenseServiceTests`: prueba, importación, producto equivocado, soporte

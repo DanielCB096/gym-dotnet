@@ -464,6 +464,11 @@ namespace GymService.Services
             {
                 ["GET"] = "audit.view"
             },
+            // Salud
+            ["/api/health/report"] = new Dictionary<string, string>
+            {
+                ["GET"] = "admin.settings"
+            },
             // Licencia
             ["/api/license"] = new Dictionary<string, string>
             {

@@ -24,6 +24,7 @@
 - `third_party/sistema-maestro-core` es un submódulo con licencias y manifiestos.
 - Clona con `--recurse-submodules`; CI descarga submódulos.
 - `LicenseService` y `/api/license` usan el núcleo; la licencia solo avisa y no cambia las reglas de acceso.
+- `HealthReportService` y `/api/health/report` publican `health.json`; Centro Fit aún no tiene respaldo de SQL Server.
 
 ## Convenciones
 
