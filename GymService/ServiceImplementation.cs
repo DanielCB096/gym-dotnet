@@ -39,6 +39,7 @@ namespace GymService
             {
                 // Store configuration in DataCenter
                 DataCenter.Configuration = _configuration;
+                DataCenter.LicenseService = new LicenseService(_configuration);
 
                 // Initialize database connection
                 if (!InitializeDatabase())

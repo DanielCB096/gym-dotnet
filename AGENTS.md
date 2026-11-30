@@ -19,6 +19,12 @@
 - Lecturas con SQL parametrizado (`?`). Escrituras con `Session.InsertObject`,
   `InsertObjectWithID`, `UpdateObjectChanges` y `DeleteObject`.
 
+## Núcleo compartido
+
+- `third_party/sistema-maestro-core` es un submódulo con licencias y manifiestos.
+- Clona con `--recurse-submodules`; CI descarga submódulos.
+- `LicenseService` y `/api/license` usan el núcleo; la licencia solo avisa y no cambia las reglas de acceso.
+
 ## Convenciones
 
 - Nombres de código en inglés; textos visibles en español.

@@ -5,8 +5,9 @@ import {
   LayoutDashboard, Users, Package, DollarSign, Dumbbell, UserCog,
   FileText, Landmark, Wrench, Activity, ClipboardCheck, Monitor,
   BarChart3, Shield, LogOut, Menu, X, ChevronLeft, ChevronRight,
-  Bell, Home, Tags, Wallet, Truck, History
+  Bell, Home, Tags, Wallet, Truck, History, KeyRound
 } from 'lucide-react';
+import api from '../services/api';
 import GlobalSearch from './GlobalSearch';
 import NotificationsModal from './NotificationsModal';
 
@@ -16,6 +17,7 @@ const menuSections = [
     items: [
       { to: '/', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/security', label: 'Seguridad', icon: Shield },
+      { to: '/license', label: 'Licencia', icon: KeyRound, permission: 'admin.settings' },
       { to: '/audit', label: 'Auditoría', icon: History },
     ],
   },
@@ -62,6 +64,7 @@ const routeLabels = {
   '/reports': 'Reportes',
   '/access-logs': 'Logs Acceso',
   '/security': 'Seguridad',
+  '/license': 'Licencia',
   '/audit': 'Auditoría',
 };
 
@@ -77,12 +80,17 @@ export default function Layout({ children }) {
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [license, setLicense] = useState(null);
   const mainRef = useRef(null);
 
   // Cada página empieza arriba: el scroll vive dentro de <main>, no en el documento.
   useEffect(() => {
     if (mainRef.current) mainRef.current.scrollTop = 0;
   }, [location.pathname]);
+
+  useEffect(() => {
+    api.get('/license').then((response) => setLicense(response.data)).catch(() => {});
+  }, []);
 
   // Save sidebar state to localStorage whenever it changes
   useEffect(() => {
@@ -159,7 +167,11 @@ export default function Layout({ children }) {
                 </div>
               )}
               <div className="space-y-1">
-                {section.items.map((item) => {
+                {section.items
+                  .filter((item) => !item.permission
+                    || user?.permissions?.includes(item.permission)
+                    || user?.permissions?.includes('*'))
+                  .map((item) => {
                   const Icon = item.icon;
                   return (
                     <NavLink
@@ -308,6 +320,16 @@ export default function Layout({ children }) {
 
         {/* Page content */}
         <div className="mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8">
+          {license?.status?.showWarning && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <span>
+                <strong>{license.status.title}:</strong> {license.status.detail}
+              </span>
+              <NavLink to="/license" className="font-semibold underline">
+                Ver licencia
+              </NavLink>
+            </div>
+          )}
           {children}
         </div>
       </main>

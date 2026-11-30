@@ -49,6 +49,9 @@ namespace GymService
         // Correo (SMTP u outbox de desarrollo)
         public static EmailService? EmailService { get; set; }
 
+        // Licencia offline compartida (solo aviso)
+        public static LicenseService? LicenseService { get; set; }
+
         // Business process modules (lazy initialized)
         public static BusinessProcess BusinessProcess { get; } = new BusinessProcess();
 
@@ -63,6 +66,7 @@ namespace GymService
             WebServer = null;
             DatabaseService = null;
             EmailService = null;
+            LicenseService = null;
 
             // Los modulos guardan un DatabaseTools ligado al manager desconectado:
             // hay que soltarlos para que no se reutilicen tras un Stop().

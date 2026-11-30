@@ -22,6 +22,7 @@ import Reports from './pages/Reports';
 import AccessLogs from './pages/AccessLogs';
 import Audit from './pages/Audit';
 import Security from './pages/Security';
+import License from './pages/License';
 import NotFound from './pages/NotFound';
 
 function App() {
@@ -216,6 +217,16 @@ function App() {
               <ProtectedRoute>
                 <Layout>
                   <Security />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/license"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <License />
                 </Layout>
               </ProtectedRoute>
             }

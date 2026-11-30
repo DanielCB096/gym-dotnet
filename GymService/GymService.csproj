@@ -18,8 +18,7 @@
   </ItemGroup>
 
   <Target Name="ValidateGymLibsRoot" BeforeTargets="PrepareForBuild">
-    <Error Condition="!Exists('$(GymLibsRoot)')"
-           Text="No se encontraron las GymCore Libraries en '$(GymLibsRoot)'. Copia la carpeta o define GYM_LIBS_ROOT / -p:GymLibsRoot=&quot;ruta&quot;." />
+    <Error Condition="!Exists('$(GymLibsRoot)')" Text="No se encontraron las GymCore Libraries en '$(GymLibsRoot)'. Copia la carpeta o define GYM_LIBS_ROOT / -p:GymLibsRoot=&quot;ruta&quot;." />
   </Target>
 
   <ItemGroup Condition="Exists('$(GymLibsRoot)')">
@@ -60,8 +59,16 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </None>
+    <None Update="licencia-publica.pem">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
     <!-- El NLS de GymCore se carga como recurso embebido (NlsTools.LoadAssemblyMessages). -->
     <EmbeddedResource Include="nls.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\third_party\sistema-maestro-core\src\SistemaMaestro.Core\SistemaMaestro.Core.csproj" />
   </ItemGroup>
 
 </Project>
