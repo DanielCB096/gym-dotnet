@@ -1,17 +1,17 @@
 # Graph Report - gimnasio-dotnet  (2026-11-30)
 
 ## Corpus Check
-- 256 files · ~276,344 words
+- 259 files · ~277,413 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 7, .css 2, .xml 2)
 
 ## Summary
-- 3538 nodes · 9214 edges · 173 communities (111 shown, 62 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 875 edges (avg confidence: 0.86)
+- 3575 nodes · 9339 edges · 179 communities (117 shown, 62 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 907 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `90d6a0eb`
+- Built from commit: `c7218421`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -87,7 +87,7 @@
 - AccessModule
 - SalesModule
 - MembersModule.CreateMember
-- LicenseService
+- HealthReportService
 - SecurityValidation.Sha256Hash
 - format.js
 - MaintenanceService
@@ -106,9 +106,9 @@
 - Route
 - DateTime
 - system_linq
-- IdentityModule
 - WebServerService
 - SaleItem
+- GYM_USERS.GYM_USERS
 - .oxlintrc.json
 - dependencies
 - Despliegue (producción)
@@ -124,13 +124,13 @@
 - Resumen de Obstáculos Encontrados
 - Resumen de Obstáculos Encontrados
 - CurrentUser
-- Frontend (React + Vite)
+- InlineData
 - Respaldo offsite en OneDrive
 - HTTPS en red local (acceso por IP)
 - AGENTS.md — GymService (.NET)
 - TotpSecretCodec.Decode
 - ProcurementController
-- Reglas de negocio (portadas del proyecto original)
+- README.md
 - ObjectToInferredTypesConverter.Read
 - SKILL.md
 - FisioAppointmentsPanel.jsx
@@ -140,9 +140,9 @@
 - README.md
 - SecurityValidation
 - Kiosco en este PC
-- ResultSet
+- MappingObject
 - SecurityValidation.Sha256Hash
-- ReportsExportTests
+- HealthPanelRules.Evaluate
 - steps
 - Dictionary
 - WebServerService
@@ -156,23 +156,29 @@
 - SecurityValidation
 - StaffShiftFlowTests.Shifts_Attendance_And_Summary_Work
 - ResultSet
-- Hallazgos
+- ModelGym
 - Finance.jsx
 - LicenseSummary
-- SaleItem
+- BulkImportResult
 - RoutinePrintPreview.jsx
 - AccessController
-- MaintenanceFlowTests
-- MembershipCreditTests.Cancel_Creates_Prorated_Credit_And_Renewal_Applies_It
+- SecurityValidation.Sha256Hash
+- DataCenter
+- EmailServiceTests
 - SalesModule.cs
-- InventoryFlowTests
+- MembershipReceipt
+- LicenseService
+- BulkImportEncodingTests.Supported_encodings_are_not_rejected
+- HealthPublisher.Publish
+- BulkImportMembersTests.Csv_RechazaCorreoExistenteYRepetidoEnArchivo
+- DashboardFlowTests.cs
 
 ## God Nodes (most connected - your core abstractions)
 1. `Backend (.NET)` - 79 edges
-2. `AxDatabase` - 74 edges
+2. `AxDatabase` - 73 edges
 3. `Button` - 69 edges
 4. `GYM_USERS` - 65 edges
-5. `IdentityModule` - 60 edges
+5. `IdentityModule` - 61 edges
 6. `GYM_MEMBERS` - 56 edges
 7. `GYM_BANK_TRANSACTIONS` - 55 edges
 8. `GYM_INVENTORY` - 55 edges
@@ -184,25 +190,25 @@
   OBSTACLES_AND_API.md → GymService/DataCenter.cs
 - `1. Estado del repositorio` --references--> `GYM_MEMBERSHIP_EVENTS`  [INFERRED]
   docs/handoff-casa.md → GymService/Models/Generated/GYM_MEMBERSHIP_EVENTS.cs
-- `5. Tareas NO delegadas (las asume la IA grande / Daniel)` --references--> `IdentityModule`  [INFERRED]
-  TAREAS_DELEGADAS.md → GymService/Modules/Identity/IdentityModule.cs
-- `P1 — Endurecimiento de producción pendiente` --references--> `WebServerService`  [INFERRED]
-  docs/qa-2026-11-21.md → GymService/Services/WebServerService.cs
 - `0. Datos que hay que confirmar antes` --references--> `DatabaseService`  [INFERRED]
   docs/release-1.7.13.md → GymService/Services/DatabaseService.cs
+- `Membresías y socios` --references--> `GYM_MEMBER_CREDITS`  [INFERRED]
+  docs/reglas-negocio.md → GymService/Models/Generated/GYM_MEMBER_CREDITS.cs
+- `5. Tareas NO delegadas (las asume la IA grande / Daniel)` --references--> `IdentityModule`  [INFERRED]
+  TAREAS_DELEGADAS.md → GymService/Modules/Identity/IdentityModule.cs
 
 ## Import Cycles
 - None detected.
 
-## Communities (173 total, 62 thin omitted)
+## Communities (179 total, 62 thin omitted)
 
 ### Community 1 - "GYM_BANK_TRANSACTIONS"
 Cohesion: 0.08
 Nodes (28): GYM_BANK_TRANSACTIONS, ACCOUNT_ID, AMOUNT, CREATED_BY, CREATION_DATETIME, DESCRIPTION, FLAGGED, ID (+20 more)
 
 ### Community 2 - "xunit"
-Cohesion: 0.05
-Nodes (16): GymService.Tests.Integration, GymService.Modules.Members, GymService.Tests, GymService.Modules.Classes, GymService.Modules.Billing, GymService.Modules.Access, GymService.Modules.Maintenance, GymService.Modules.Dashboard (+8 more)
+Cohesion: 0.06
+Nodes (14): GymService.Tests.Integration, GymService.Modules.Members, GymService.Tests, GymService.Modules.Classes, GymService.Modules.Billing, GymService.Modules.Access, GymService.Modules.Maintenance, GymService.Modules.Routines (+6 more)
 
 ### Community 3 - "system_collections_generic"
 Cohesion: 0.14
@@ -213,12 +219,12 @@ Cohesion: 0.08
 Nodes (24): GYM_INVOICES, AMOUNT, CREATED_BY, CREATION_DATETIME, ID, InDatabase, INVOICE_DATE, INVOICE_NUMBER (+16 more)
 
 ### Community 5 - "BulkImportService"
-Cohesion: 0.06
-Nodes (27): Importación de socios con correos duplicados (2026-11-20), ManualAccessPolicy, MembershipFreezePolicy, Sesión 15: Ingreso masivo de datos (CSV/Excel), BulkImportError, ErrorMessage, RowData, RowNumber (+19 more)
+Cohesion: 0.20
+Nodes (6): Sesión 15: Ingreso masivo de datos (CSV/Excel), BulkImportService, PendingImport, DatabaseObject, RowData, RowNumber
 
 ### Community 6 - "DatabaseFixture"
-Cohesion: 0.08
-Nodes (12): DatabaseCollection, DatabaseFixture, Available, ConnectionString, Manager, SkipReason, Tools, EmailFlowTests (+4 more)
+Cohesion: 0.07
+Nodes (14): DatabaseCollection, DatabaseFixture, Available, ConnectionString, Manager, SkipReason, Tools, FisioFlowTests (+6 more)
 
 ### Community 7 - "GYM_MEMBERS"
 Cohesion: 0.08
@@ -253,7 +259,7 @@ Cohesion: 0.09
 Nodes (23): GYM_INVENTORY, CATEGORY, COST, CREATED_BY, CREATION_DATETIME, DESCRIPTION, ID, InDatabase (+15 more)
 
 ### Community 19 - "GYM_ROUTINE_PLAN_EXERCISES"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (22): Rutinas completas (2026-11-19), GYM_ROUTINE_PLAN_EXERCISES, CREATED_BY, CREATION_DATETIME, DAY_NUMBER, EXERCISE_ID, ID, InDatabase (+14 more)
 
 ### Community 20 - "GYM_SALES"
@@ -265,7 +271,7 @@ Cohesion: 0.21
 Nodes (12): CancelMembershipModal(), errorMessage(), typeMeta, errorMessage(), roleOptions, roleVariant, StaffUsersPanel(), sizes (+4 more)
 
 ### Community 22 - "GYM_INVENTORY_MOVEMENTS"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (23): GYM_INVENTORY_MOVEMENTS, CREATED_BY, CREATION_DATETIME, ID, InDatabase, IsChanged, LAST_UPDATE_LOG, LAST_UPDATED_BY (+15 more)
 
 ### Community 23 - "CrudPage"
@@ -293,7 +299,7 @@ Cohesion: 0.09
 Nodes (21): GYM_ACCESS_LOG, ACCESS_RESULT, ACCESS_TYPE, ACCESSED_AT, AUTHORIZED_BY, CREATED_BY, CREATION_DATETIME, DEVICE_ID (+13 more)
 
 ### Community 32 - "GYM_ROUTINE_ASSIGNMENTS"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (19): GYM_ROUTINE_ASSIGNMENTS, ASSIGNED_AT, ASSIGNED_BY, CREATED_BY, CREATION_DATETIME, ID, InDatabase, IS_ACTIVE (+11 more)
 
 ### Community 33 - "GYM_CLASS_RESERVATIONS"
@@ -321,7 +327,7 @@ Cohesion: 0.09
 Nodes (20): GYM_EQUIPMENT, CATEGORY, CREATED_BY, CREATION_DATETIME, EQUIPMENT_NAME, ID, InDatabase, IsChanged (+12 more)
 
 ### Community 39 - "GYM_KIOSK_DEVICES"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (19): GYM_KIOSK_DEVICES, CREATED_BY, CREATION_DATETIME, DEVICE_NAME, DEVICE_TOKEN_HASH, ID, InDatabase, IS_ACTIVE (+11 more)
 
 ### Community 40 - "GYM_OTP_CODES"
@@ -361,11 +367,11 @@ Cohesion: 0.10
 Nodes (20): GYM_MEASUREMENTS, CREATED_BY, CREATION_DATETIME, ID, InDatabase, IsChanged, LAST_UPDATE_LOG, LAST_UPDATED_BY (+12 more)
 
 ### Community 49 - "GYM_PERMISSIONS"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (18): GYM_PERMISSIONS, CREATED_BY, CREATION_DATETIME, DESCRIPTION, ID, InDatabase, IsChanged, LAST_UPDATE_LOG (+10 more)
 
 ### Community 50 - "GYM_PURCHASE_ORDER_ITEMS"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (19): GYM_PURCHASE_ORDER_ITEMS, CREATED_BY, CREATION_DATETIME, ID, InDatabase, IsChanged, LAST_UPDATE_LOG, LAST_UPDATED_BY (+11 more)
 
 ### Community 51 - "GYM_PUSH_SUBSCRIPTIONS"
@@ -373,7 +379,7 @@ Cohesion: 0.10
 Nodes (19): GYM_PUSH_SUBSCRIPTIONS, AUTH, BROWSER, CREATED_BY, CREATION_DATETIME, ENDPOINT, ID, InDatabase (+11 more)
 
 ### Community 52 - "GYM_SALE_ITEMS"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (19): GYM_SALE_ITEMS, CREATED_BY, CREATION_DATETIME, ID, InDatabase, IsChanged, LAST_UPDATE_LOG, LAST_UPDATED_BY (+11 more)
 
 ### Community 53 - "GYM_STAFF"
@@ -385,7 +391,7 @@ Cohesion: 0.09
 Nodes (18): GYM_EXERCISES, CREATED_BY, CREATION_DATETIME, DESCRIPTION, EQUIPMENT, EXERCISE_NAME, ID, InDatabase (+10 more)
 
 ### Community 56 - "IDatabaseObject"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (17): GYM_ROLE_PERMISSIONS, CREATED_BY, CREATION_DATETIME, GRANTED, ID, InDatabase, IsChanged, LAST_UPDATE_LOG (+9 more)
 
 ### Community 58 - "HealthReport"
@@ -396,25 +402,29 @@ Nodes (20): HealthCodec, BackupSummary, Bytes, CreatedAt, Path, Sha256, Verified
 Cohesion: 0.07
 Nodes (34): dependencies, axios@^1.21.1, lucide-react@^1.75.0, qrcode.react@^4.2.0, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.6, devDependencies (+26 more)
 
+### Community 61 - "MembersModule"
+Cohesion: 0.10
+Nodes (3): MembersModule, MembersFlowTests, MembershipCreditTests
+
 ### Community 62 - "LicensePayload"
-Cohesion: 0.06
-Nodes (31): Historial de membresía (2026-11-27, rama feat/membership-history), Operación y seguridad (2026-11-19), GYM_MEMBERSHIP_EVENTS, AMOUNT, CREATED_BY, CREATION_DATETIME, CURRENCY, DETAILS (+23 more)
+Cohesion: 0.08
+Nodes (29): Historial de membresía (2026-11-27, rama feat/membership-history), GYM_MEMBERSHIP_EVENTS, AMOUNT, CREATED_BY, CREATION_DATETIME, CURRENCY, DETAILS, EVENT_AT (+21 more)
 
 ### Community 63 - "DataCenter"
-Cohesion: 0.08
-Nodes (12): DataCenter, BusinessProcess, Configuration, ConnectionData, DatabaseManager, DatabaseService, EmailService, HealthReportService (+4 more)
+Cohesion: 0.15
+Nodes (3): ConnectionData, Program, ServiceImplementation
 
 ### Community 64 - "DatabaseService"
-Cohesion: 0.09
-Nodes (22): Obstáculo 10: DatabaseAdministrator API inventada → ✓ RESUELTO, 11. Historial de Sesiones, API de DatabaseAdministrator (hallazgo clave), API de transacciones (hallazgo clave), Sesión 10: Paginación y filtros en endpoints GET, Sesión 11: Health checks para monitoreo del servicio, Sesión 12: Validación de roles y permisos por endpoint, Sesión 13: Windows Service deployment (+14 more)
+Cohesion: 0.10
+Nodes (21): Auditoría de permisos por ruta (2026-11-20), 11. Historial de Sesiones, API de DatabaseAdministrator (hallazgo clave), API de transacciones (hallazgo clave), Sesión 10: Paginación y filtros en endpoints GET, Sesión 11: Health checks para monitoreo del servicio, Sesión 12: Validación de roles y permisos por endpoint, Sesión 13: Windows Service deployment (+13 more)
 
 ### Community 65 - "GYM_MEMBER_CREDITS"
 Cohesion: 0.09
 Nodes (23): Cancelación con crédito proporcional (2026-11-20), GYM_MEMBER_CREDITS, AMOUNT, APPLIED_AT, CREATED_BY, CREATION_DATETIME, CURRENCY, ID (+15 more)
 
 ### Community 66 - "Fact"
-Cohesion: 0.08
-Nodes (9): Reportes Excel de caja, membresías y kardex (2026-11-20), ModelGym, MappingObjects, MappingSchemaTests, ModelGymTests, ObjectToInferredTypesConverterTests, PermissionMatrixTests, CurrentUserTests (+1 more)
+Cohesion: 0.11
+Nodes (6): MappingSchemaTests, ModelGymTests, ObjectToInferredTypesConverterTests, PermissionMatrixTests, CurrentUserTests, SecurityValidationTests
 
 ### Community 67 - "steps"
 Cohesion: 0.10
@@ -428,13 +438,17 @@ Nodes (19): jobs, publish, name, on, push, workflow_dispatch, runs-on, steps (+1
 Cohesion: 0.23
 Nodes (3): Corrección de fechas locales frente a SQL en UTC (2026-11-20), AccessModule, AccessFlowTests
 
+### Community 70 - "SalesModule"
+Cohesion: 0.17
+Nodes (8): SalesModule, SaleItem, Price, ProductId, ProductName, Quantity, StockOnHand, SalesFlowTests
+
 ### Community 71 - "MembersModule.CreateMember"
 Cohesion: 0.03
 Nodes (67): appsettings.json, Asignación y renovación de membresía (2026-11-19), Audio de acceso en el kiosco (2026-11-21), Backend (.NET), Búsqueda global y campana de notificaciones (2026-11-25, versión 1.7.12), Ciclo de vida de usuarios y contraseñas (2026-11-22, versión 1.7.3), Clases y reservas (2026-11-19), Compilación portable de ANXO (2026-11-20) (+59 more)
 
-### Community 72 - "LicenseService"
-Cohesion: 0.14
-Nodes (5): HealthReportService, Path, LicenseInfo, LicenseService, HealthReportServiceTests
+### Community 72 - "HealthReportService"
+Cohesion: 0.24
+Nodes (3): HealthReportService, Path, HealthReportServiceTests
 
 ### Community 73 - "SecurityValidation.Sha256Hash"
 Cohesion: 0.06
@@ -453,8 +467,8 @@ Cohesion: 0.16
 Nodes (18): MemberPhotoModal(), Button, Card(), useApiList(), accessResults, Audit(), Pagination(), sessionStates (+10 more)
 
 ### Community 77 - "EmailService"
-Cohesion: 0.10
-Nodes (16): EmailService, HasOutbox, IsConfigured, IsEnabled, MembershipReceipt, Amount, CreditApplied, Currency (+8 more)
+Cohesion: 0.24
+Nodes (4): EmailService, HasOutbox, IsConfigured, IsEnabled
 
 ### Community 79 - "StaffShiftFlowTests.Shifts_Attendance_And_Summary_Work"
 Cohesion: 0.08
@@ -465,8 +479,8 @@ Cohesion: 0.18
 Nodes (11): Auditoría, Búsqueda global y notificaciones, Ficha completa del socio, Foto del socio, Gráficas de progreso, Impresión de facturas, Impresión de rutinas, Monitoreo de respaldos (+3 more)
 
 ### Community 83 - "Rediseño TailAdmin (Frontend)"
-Cohesion: 0.08
-Nodes (23): Cierre del frontend: Inventario, Ventas y Membresías (18-nov-2026), Colores y tipografía, Correcciones críticas de backend (19-nov-2026), Decisiones, El arranque del servicio ya no borra la base de datos, Estado actual del sistema, GymService - Registro de Cambios y Correcciones, Incidente de datos (+15 more)
+Cohesion: 0.06
+Nodes (30): api.js, AuthContext.jsx, Cierre del frontend: Inventario, Ventas y Membresías (18-nov-2026), Colores y tipografía, Correcciones críticas de backend (19-nov-2026), Dashboard.jsx, Decisiones, El arranque del servicio ya no borra la base de datos (+22 more)
 
 ### Community 84 - "Centro Fit Gym Manager"
 Cohesion: 0.11
@@ -479,6 +493,10 @@ Nodes (31): errorMessage(), MaintenanceTicketsPanel(), priorityLabel, priorityOp
 ### Community 88 - "Route"
 Cohesion: 0.10
 Nodes (3): FisioController, InventoryController, StaffController
+
+### Community 89 - "DateTime"
+Cohesion: 0.20
+Nodes (3): Sesión 16: Exportación de reportes a Excel, ReportExportService, ReportsExportTests
 
 ### Community 92 - "WebServerService"
 Cohesion: 0.17
@@ -493,8 +511,8 @@ Cohesion: 0.33
 Nodes (5): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema
 
 ### Community 96 - "dependencies"
-Cohesion: 0.20
-Nodes (9): API y permisos, Automatizadas, Pruebas ejecutadas, QA completo — 2026-11-21, Recuperación y respaldos, Rendimiento, Resultado general, Siguiente orden recomendado (+1 more)
+Cohesion: 0.12
+Nodes (16): API y permisos, Automatizadas, Hallazgos, P0 — Crítico: la clave MFA no está respaldada, P1 — Endurecimiento de producción pendiente, P1 — Gestión de usuarios incompleta, P2 — Funciones anunciadas pero incompletas, P2 - Operación y monitoreo (+8 more)
 
 ### Community 104 - "Despliegue (producción)"
 Cohesion: 0.25
@@ -537,35 +555,35 @@ Cohesion: 0.17
 Nodes (12): Obstáculo 10: API de DatabaseAdministrator, Obstáculo 11: LogLevel ambiguo, Obstáculo 1: Propiedad mal nombrada en DataCenter.cs, Obstáculo 2: Target Framework incompatible, Obstáculo 3: API de Query inventada (~458 errores), Obstáculo 4: Row no soporta indexador [], Obstáculo 5: Session no implementa IDisposable, Obstáculo 6: Logger API incorrecta (+4 more)
 
 ### Community 119 - "Resumen de Obstáculos Encontrados"
-Cohesion: 0.18
-Nodes (11): Obstáculo 11: LogLevel ambiguo, Obstáculo 1: Propiedad mal nombrada en DataCenter.cs, Obstáculo 2: Target Framework incompatible, Obstáculo 3: API de Query inventada (~458 errores), Obstáculo 4: Row no soporta indexador [], Obstáculo 5: Session no implementa IDisposable, Obstáculo 6: Logger API incorrecta, Obstáculo 7: ServiceDefinition API incorrecta (+3 more)
+Cohesion: 0.14
+Nodes (13): Obstáculo 10: DatabaseAdministrator API inventada → ✓ RESUELTO, Obstáculo 11: LogLevel ambiguo, Obstáculo 1: Propiedad mal nombrada en DataCenter.cs, Obstáculo 2: Target Framework incompatible, Obstáculo 3: API de Query inventada (~458 errores), Obstáculo 4: Row no soporta indexador [], Obstáculo 5: Session no implementa IDisposable, Obstáculo 6: Logger API incorrecta (+5 more)
 
 ### Community 120 - "CurrentUser"
 Cohesion: 0.33
 Nodes (5): Correcciones posteriores a la migración (2026-11-19), CurrentUser, ForAudit, Id, Pruebas
 
-### Community 121 - "Frontend (React + Vite)"
-Cohesion: 0.29
-Nodes (7): api.js, AuthContext.jsx, Dashboard.jsx, Frontend (React + Vite), GenericPage.jsx, Login.jsx, vite.config.js
+### Community 121 - "InlineData"
+Cohesion: 0.14
+Nodes (5): ManualAccessPolicy, MembershipFreezePolicy, ManualAccessPolicyTests, MembershipFreezePolicyTests, ReportPermissionTests
 
 ### Community 122 - "Respaldo offsite en OneDrive"
-Cohesion: 0.22
+Cohesion: 0.25
 Nodes (8): Contraseña, Destino, Reinstalar/ajustar, Respaldo de la clave MFA, Respaldo offsite en OneDrive, Restaurar un respaldo cifrado, Sincronización con OneDrive, Tarea programada
 
 ### Community 123 - "HTTPS en red local (acceso por IP)"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (14): Android, Arquitectura y archivos, Diagnóstico rápido, Emisión y renovación, Firefox, Firewall y alcance, HTTPS en red local (acceso por IP), Instalar la CA raíz en los clientes (+6 more)
 
 ### Community 124 - "AGENTS.md — GymService (.NET)"
-Cohesion: 0.25
-Nodes (8): AGENTS.md — GymService (.NET), Antes de escribir código, Convenciones, Documentación obligatoria, Git, graphify, Pruebas y verificación, Stack y estructura
+Cohesion: 0.15
+Nodes (10): AGENTS.md — GymService (.NET), Antes de escribir código, Convenciones, Documentación obligatoria, Git, graphify, Pruebas y verificación, Reglas no negociables (+2 more)
 
 ### Community 126 - "ProcurementController"
 Cohesion: 0.13
 Nodes (3): FinanceController, ProcurementController, SalesController
 
-### Community 127 - "Reglas de negocio (portadas del proyecto original)"
-Cohesion: 0.40
+### Community 127 - "README.md"
+Cohesion: 0.20
 Nodes (5): Control de acceso, Estado en esta implementación, Membresías y socios, Principios generales, Reglas de negocio (portadas del proyecto original)
 
 ### Community 130 - "FisioAppointmentsPanel.jsx"
@@ -577,7 +595,7 @@ Cohesion: 0.33
 Nodes (5): Monitoreo de respaldos, Qué se revisa, Respaldo completo diario, Tareas, Uso
 
 ### Community 137 - "README.md"
-Cohesion: 0.25
+Cohesion: 0.40
 Nodes (5): Evidencia mínima, Excepción, Historial, Pruebas en vivo (obligatorias), Regla
 
 ### Community 139 - "Kiosco en este PC"
@@ -585,7 +603,7 @@ Cohesion: 0.29
 Nodes (6): Accesos directos, Dispositivo, Kiosco en este PC, Lanzador, Reconfigurar el token, Requisitos
 
 ### Community 143 - "SecurityValidation.Sha256Hash"
-Cohesion: 0.25
+Cohesion: 0.15
 Nodes (8): 1. Estado del repositorio, 2. Entorno, 3. Desplegar 1.7.13 (primero), 4. Probar D (historial), 5. C1 en modo aviso, 6. Cuidados, 7. Archivos tocados por D, Handoff para la PC de casa
 
 ### Community 148 - "steps"
@@ -597,8 +615,8 @@ Cohesion: 0.17
 Nodes (12): 0. Despliegue 1.7.13, 1. Rebranding: retirar la marca anterior, 2.1 Historial de membresía (D), 2. Otros pendientes de entrega, 3. Hallazgos del QA completo (2026-11-21), Comercial D + C1, Fase C (opcional, white-label completo), Handoff para la PC de casa (+4 more)
 
 ### Community 151 - "ScheduledReportHostedService"
-Cohesion: 0.12
-Nodes (5): Reglas no negociables, Reportes programados con ejecución real (2026-11-22, versión 1.7.6), CleanupHostedService, RolePermissionMiddleware, ScheduledReportHostedService
+Cohesion: 0.15
+Nodes (3): Reportes programados con ejecución real (2026-11-22, versión 1.7.6), CleanupHostedService, ScheduledReportHostedService
 
 ### Community 152 - "api.js"
 Cohesion: 0.16
@@ -620,45 +638,57 @@ Nodes (10): Contrato — borrador de cláusulas, Demostración, Discurso de vent
 Cohesion: 0.20
 Nodes (10): 0. Datos que hay que confirmar antes, 1. Ensayo en copia (obligatorio, 1–2 días antes), 2. Preflight de producción (sin tocar nada), 3. Ventana de despliegue (domingo noche o madrugada), 4. Lista de humo, 5. Criterios de aborto y rollback, 6. Después del despliegue, 7. Riesgos conocidos (+2 more)
 
-### Community 162 - "Hallazgos"
-Cohesion: 0.29
-Nodes (7): Hallazgos, P0 — Crítico: la clave MFA no está respaldada, P1 — Endurecimiento de producción pendiente, P1 — Gestión de usuarios incompleta, P2 — Funciones anunciadas pero incompletas, P2 - Operación y monitoreo, P3 — Producto (según lo que quieran vender)
+### Community 162 - "ModelGym"
+Cohesion: 0.12
+Nodes (11): Reportes Excel de caja, membresías y kardex (2026-11-20), ModelGym, MappingObjects, HealthPanelEvaluation, HealthPanelLevel, Amber, Gray, Green (+3 more)
 
 ### Community 163 - "Finance.jsx"
 Cohesion: 0.46
 Nodes (7): AccountsPanel(), errorMessage(), Finance(), MovementsPanel(), normalize(), parseCsv(), TransactionButton()
 
 ### Community 164 - "LicenseSummary"
-Cohesion: 0.29
-Nodes (7): LicenseSummary, Customer, HasLicense, Level, LicenseId, ShowWarning, SupportUntil
+Cohesion: 0.18
+Nodes (8): LicenseSummary, Customer, HasLicense, Level, LicenseId, ShowWarning, SupportUntil, TrialDaysRemaining
 
-### Community 165 - "SaleItem"
-Cohesion: 0.33
-Nodes (6): SaleItem, Price, ProductId, ProductName, Quantity, StockOnHand
+### Community 165 - "BulkImportResult"
+Cohesion: 0.14
+Nodes (13): BulkImportError, ErrorMessage, RowData, RowNumber, BulkImportResult, ErrorRows, Errors, ImportedRows (+5 more)
 
 ### Community 166 - "RoutinePrintPreview.jsx"
 Cohesion: 0.60
 Nodes (5): buildHtml(), difficultyLabel(), escapeHtml(), formatDate(), RoutinePrintPreview()
 
+### Community 169 - "DataCenter"
+Cohesion: 0.15
+Nodes (9): DataCenter, BusinessProcess, Configuration, DatabaseManager, DatabaseService, EmailService, HealthReportService, LicenseService (+1 more)
+
+### Community 172 - "MembershipReceipt"
+Cohesion: 0.18
+Nodes (11): MembershipReceipt, Amount, CreditApplied, Currency, EndDate, NoCharge, PaymentDate, PaymentMethod (+3 more)
+
+### Community 176 - "HealthPublisher.Publish"
+Cohesion: 0.47
+Nodes (3): HealthPublisher, DefaultDirectory, HealthPublishResult
+
 ## Knowledge Gaps
-- **573 isolated node(s):** `Configuration`, `DatabaseManager`, `ConnectionData`, `WebServer`, `DatabaseService` (+568 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1259 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **579 isolated node(s):** `Path`, `Microsoft.NET.Sdk`, `Gray`, `Green`, `Amber` (+574 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1264 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **62 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `GymService - Registro de Cambios y Correcciones` connect `Rediseño TailAdmin (Frontend)` to `Frontend (React + Vite)`, `MembersModule.CreateMember`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
-- **What connects `Configuration`, `DatabaseManager`, `ConnectionData` to the rest of the system?**
-  _573 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `GymService - Registro de Cambios y Correcciones` connect `Rediseño TailAdmin (Frontend)` to `MembersModule.CreateMember`?**
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+- **What connects `Path`, `Microsoft.NET.Sdk`, `Gray` to the rest of the system?**
+  _579 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `GYM_BANK_TRANSACTIONS` be split into smaller, more focused modules?**
   _Cohesion score 0.07957957957957958 - nodes in this community are weakly interconnected._
-- **Why does `Backend (.NET)` connect `MembersModule.CreateMember` to `GYM_MEMBER_CREDITS`, `Fact`, `AccessModule`, `BulkImportService`, `GYM_MEMBERSHIPS`, `FinanceModule`, `GYM_ROUTINE_PLAN_EXERCISES`, `Rediseño TailAdmin (Frontend)`, `ScheduledReportHostedService`, `CurrentUser`, `PermissionMatrix`, `LicensePayload`?**
-  _High betweenness centrality (0.115) - this node is a cross-community bridge._
+- **Why does `Backend (.NET)` connect `MembersModule.CreateMember` to `DatabaseService`, `GYM_MEMBER_CREDITS`, `ModelGym`, `AccessModule`, `GYM_MEMBERSHIPS`, `MappingObject`, `FinanceModule`, `BulkImportMembersTests.Csv_RechazaCorreoExistenteYRepetidoEnArchivo`, `GYM_ROUTINE_PLAN_EXERCISES`, `Rediseño TailAdmin (Frontend)`, `ScheduledReportHostedService`, `CurrentUser`, `LicensePayload`?**
+  _High betweenness centrality (0.101) - this node is a cross-community bridge._
 - **Should `xunit` be split into smaller, more focused modules?**
-  _Cohesion score 0.054340396445659606 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05859969558599695 - nodes in this community are weakly interconnected._
 - **Why does `Estado actual del sistema` connect `Rediseño TailAdmin (Frontend)` to `Button`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
 - **Should `system_collections_generic` be split into smaller, more focused modules?**
   _Cohesion score 0.14463276836158193 - nodes in this community are weakly interconnected._

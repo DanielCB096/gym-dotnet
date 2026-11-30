@@ -46,6 +46,7 @@ El GET devuelve `status` (`level`, `title`, `detail`, `trialDaysRemaining`,
 
 - `health.json` se escribe al arrancar con producto `centrofit`, versión, licencia y avisos.
 - `GET /api/health/report` lo regenera y devuelve; permiso `admin.settings`.
+- Publica una copia en `%ProgramData%\SistemaMaestro\health\centrofit.json` para el panel del dueño.
 - Centro Fit aún no tiene respaldo de SQL Server integrado; el reporte lo declara como aviso.
 
 ## Pruebas

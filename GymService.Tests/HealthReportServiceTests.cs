@@ -33,7 +33,8 @@ public sealed class HealthReportServiceTests : IDisposable
     public void EscribeReporteConLicenciaSinRespaldo()
     {
         var path = Path.Combine(_directory, "health.json");
-        var service = new HealthReportService(_license, path);
+        var published = Path.Combine(_directory, "publicado");
+        var service = new HealthReportService(_license, path, published);
 
         var report = service.Write();
         var read = HealthCodec.ReadFile(path);
@@ -43,5 +44,6 @@ public sealed class HealthReportServiceTests : IDisposable
         Assert.Equal("Trial", report.License!.Level);
         Assert.Null(report.LastBackup);
         Assert.Contains(report.Warnings, w => w.Contains("respaldo", StringComparison.OrdinalIgnoreCase));
+        Assert.True(File.Exists(Path.Combine(published, "centrofit.json")));
     }
 }

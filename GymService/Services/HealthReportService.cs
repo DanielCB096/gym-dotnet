@@ -5,18 +5,21 @@ namespace GymService.Services
     /// <summary>
     /// Escribe health.json con versión, licencia y estado del respaldo. Centro Fit
     /// usa SQL Server y todavía no tiene respaldo integrado; el reporte lo declara.
+    /// Si se indica carpeta, publica una copia para el panel del dueño.
     /// </summary>
     public sealed class HealthReportService
     {
         private readonly LicenseService _license;
         private readonly string _path;
+        private readonly string _publishDirectory;
 
-        public HealthReportService(LicenseService license, string? path = null)
+        public HealthReportService(LicenseService license, string? path = null, string? publishDirectory = null)
         {
             _license = license;
             _path = string.IsNullOrWhiteSpace(path)
                 ? System.IO.Path.Combine(AppContext.BaseDirectory, "health.json")
                 : path;
+            _publishDirectory = publishDirectory ?? string.Empty;
         }
 
         public string Path => _path;
@@ -43,6 +46,12 @@ namespace GymService.Services
             var directory = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(_path));
             if (!string.IsNullOrWhiteSpace(directory)) Directory.CreateDirectory(directory);
             File.WriteAllText(_path, HealthCodec.Create(report));
+
+            if (!string.IsNullOrWhiteSpace(_publishDirectory))
+            {
+                HealthPublisher.Publish(report, _publishDirectory);
+            }
+
             return report;
         }
     }

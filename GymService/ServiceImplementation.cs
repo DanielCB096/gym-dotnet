@@ -40,7 +40,9 @@ namespace GymService
                 // Store configuration in DataCenter
                 DataCenter.Configuration = _configuration;
                 DataCenter.LicenseService = new LicenseService(_configuration);
-                DataCenter.HealthReportService = new HealthReportService(DataCenter.LicenseService);
+                DataCenter.HealthReportService = new HealthReportService(
+                    DataCenter.LicenseService,
+                    publishDirectory: SistemaMaestro.Core.Health.HealthPublisher.DefaultDirectory);
 
                 // Initialize database connection
                 if (!InitializeDatabase())
