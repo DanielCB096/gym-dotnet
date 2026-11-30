@@ -34,7 +34,7 @@ Evidencia: [`pruebas-produccion-dia-simulado-2026-11-29.md`](pruebas-produccion-
 - [x] **Acceso manual:** valida membresía activa y vigente; sin ella exige `force`, muestra estado y confirmación, y queda auditado. Desplegado en 1.7.16.
 - [x] **Congelar/reanudar en la UI:** botones en el modal, fechas 7–30, validación y confirmación. Desplegado en 1.7.16.
 - [x] **Permisos de reportes:** caja/ventas/inventario exigen su permiso; listado y borrado de reportes programados filtran por tipo. Desplegado en 1.7.16.
-- [ ] **Confirmación de diferencia en caja:** al cerrar con faltante, pedir confirmación antes de cerrar o mostrar un aviso más visible.
+- [ ] **Confirmación de diferencia en caja:** al cerrar con faltante, pedir confirmación antes de cerrar o mostrar un aviso más visible. **Pendiente menor para una versión futura; no bloquea operar** (ver [`operacion-primer-dia.md`](operacion-primer-dia.md), sección 8).
 
 ## 1. Rebranding: retirar la marca anterior
 
